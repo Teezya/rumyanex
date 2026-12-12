@@ -1,7 +1,7 @@
 // RUMYAN1X Supabase public client configuration. Never put service_role/secret keys here.
 window.RUMYAN1X_SUPABASE = {
   // Put a live Project URL and publishable (or legacy anon) key here, then set enabled: true. See SUPABASE-SETUP.md.
-  enabled: false,
+  enabled: true,
   url: 'https://nsecthxkabpdxaalefyc.supabase.co',
   anonKey: 'sb_publishable_AVWG0NXrfMB8tGNc0tNBmA_Ow_k56rR'
 };
