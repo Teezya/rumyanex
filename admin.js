@@ -1,7 +1,9 @@
-(() => {
+(async () => {
  const cfg=window.RUMYAN1X_SUPABASE;const msg=document.querySelector('#admin-message');
- if(!cfg?.enabled){msg.textContent='База отзывов отключена: прежний проект Supabase больше не существует. Как подключить новый, описано в SUPABASE-SETUP.md.';document.querySelector('#login-panel').hidden=true;return;}
- if(!window.supabase||!cfg){msg.textContent='Supabase SDK не загрузился.';return;}
+ if(!cfg?.enabled||!cfg.url||!cfg.anonKey){msg.textContent='База отзывов отключена. Как её подключить, описано в SUPABASE-SETUP.md.';document.querySelector('#login-panel').hidden=true;return;}
+ /* The SDK is loaded only when the database is configured */
+ await new Promise(done=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=s.onerror=done;document.head.append(s);});
+ if(!window.supabase){msg.textContent='Supabase SDK не загрузился.';return;}
  const db=window.supabase.createClient(cfg.url,cfg.anonKey);const loginPanel=document.querySelector('#login-panel'),dash=document.querySelector('#dashboard'),form=document.querySelector('#login-form'),items=document.querySelector('#admin-reviews');
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function refresh(){const {data:{user}}=await db.auth.getUser();if(!user){loginPanel.hidden=false;dash.hidden=true;return;}loginPanel.hidden=true;dash.hidden=false;document.querySelector('#signed-in').textContent='Вы вошли как '+user.email;const {data,error}=await db.from('reviews').select('*').order('created_at',{ascending:false});if(error){msg.textContent='Нет доступа. Убедись, что твой user ID добавлен в review_admins.';return;}items.innerHTML=data.length?data.map(r=>`<article class="admin-review" data-id="${r.id}"><div class="admin-status">${r.status==='pending'?'НА ПРОВЕРКЕ':r.status==='approved'?'ОПУБЛИКОВАН':'ОТКЛОНЁН'} · ${new Date(r.created_at).toLocaleString('ru-RU')}</div><h3>${esc(r.name)} — ${esc(r.project)}</h3><p>${esc(r.review)}</p><p>Оценка: ${r.rating}/5</p><div class="admin-actions"><button class="button button-small button-primary" data-action="approved">Опубликовать</button><button class="button button-small button-glass" data-action="rejected">Отклонить</button><button class="button button-small button-glass" data-action="delete">Удалить</button></div></article>`).join(''):'<p>Пока нет отзывов.</p>';}

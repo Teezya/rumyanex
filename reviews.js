@@ -62,6 +62,15 @@
     });
   }
 
+  /* minlength and required accept spaces, the database does not */
+  const minimum = { name: 2, project: 2, review: 20 };
+  const checkLength = name => {
+    const field = form.elements[name];
+    const short = field.value.trim().length < minimum[name];
+    field.setCustomValidity(field.value && short ? `Введите не меньше ${minimum[name]} символов без учёта пробелов по краям.` : '');
+  };
+  Object.keys(minimum).forEach(name => form.elements[name].addEventListener('input', () => checkLength(name)));
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);

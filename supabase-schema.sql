@@ -55,6 +55,14 @@ create policy "Admins read admin list" on public.review_admins
 for select to authenticated
 using (user_id = auth.uid());
 
+-- Least-privilege grants: the Data API needs them on projects that do not expose new
+-- tables automatically. RLS above still decides which rows each role can reach.
+revoke all on public.reviews, public.review_admins from anon, authenticated;
+grant select (id, name, project, rating, review, status, created_at) on public.reviews to anon;
+grant select, update (status), delete on public.reviews to authenticated;
+grant insert (name, project, rating, review, permission_to_contact, status) on public.reviews to anon, authenticated;
+grant select on public.review_admins to authenticated;
+
 -- IMPORTANT: after creating your Auth user, replace USER_UUID below with its ID
 -- from Supabase Dashboard -> Authentication -> Users, then run this statement:
 -- insert into public.review_admins (user_id) values ('USER_UUID') on conflict do nothing;

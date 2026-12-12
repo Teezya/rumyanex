@@ -1,0 +1,12 @@
+# Личные фото и чужие референсы, только локально
+design-references/
+
+# Секреты
+.env
+.env.*
+
+# Служебное
+node_modules/
+.playwright-mcp/
+.DS_Store
+Thumbs.db

@@ -1,6 +1,8 @@
 # RUMYAN1X: портфолио веб-разработчика
 
-Статический сайт на HTML, CSS и JavaScript. Сборка и зависимости не нужны, все пути относительные, поэтому сайт работает по адресу `/portfolio/` на GitHub Pages.
+Сайт: https://teezya.github.io/rumyanex/
+
+Статический сайт на HTML, CSS и JavaScript. Сборка и зависимости не нужны, все пути относительные, поэтому сайт работает по адресу `/rumyanex/` на GitHub Pages.
 
 ## Структура
 - `index.html`: главная страница, кейсы проектов лежат в `<dialog>` в конце файла.
@@ -15,9 +17,12 @@
 `python -m http.server 8000`, затем откройте `http://localhost:8000`.
 
 ## Публикация
-Settings → Pages → Deploy from a branch → `main` → `/(root)`. В корень репозитория `Teezya/portfolio` загрузите все файлы из корня папки и папки `assets` и `demos`.
+Репозиторий `Teezya/rumyanex`, Settings → Pages → Deploy from a branch → `main` → `/(root)`. После отправки изменений в `main` сайт обновляется сам.
 
-Не загружайте `portfolio/` (старая копия сайта), `design-references/` (чужие изображения и личные фото татуировки), `_screenshots/` и `_backup-2026-12-12/`.
+- Ссылки внутри сайта относительные. Полный адрес указан только в `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml` и `robots.txt`. При смене домена поменяйте его там.
+- Поисковики читают `robots.txt` только из корня домена, поэтому файл в `/rumyanex/` начнёт действовать после подключения своего домена. До этого отправьте `sitemap.xml` через Google Search Console.
+- `design-references/` (личные фото и чужие изображения) исключена через `.gitignore`. Не добавляйте её в репозиторий.
+- `portfolio/` и `_backup-2026-12-12/` это старые версии сайта, `_screenshots/` снимки экранов. Сайт их не использует.
 
 ## Форма заявки
 Контакт задан в `index.html` в атрибуте `action` формы `#contact-form`, для отзывов в константе `TELEGRAM` в `reviews.js`.
