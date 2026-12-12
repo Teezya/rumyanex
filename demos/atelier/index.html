@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeae3">
+<meta name="description" content="ATELIER — независимый fashion-бренд. Одежда, обувь и аксессуары в новой интерпретации повседневного гардероба.">
+<title>ATELIER — Objects for everyday life</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eeeae3;--ink:#171715;--muted:#77736c;--line:#d5d0c7;--sand:#c6b8a4;--white:#f8f6f1;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--pad:clamp(18px,4.2vw,64px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}img{display:block;width:100%;height:100%;object-fit:cover}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{color:inherit}.announcement{height:30px;background:var(--ink);color:#eeeae3;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.19em;text-transform:uppercase}.header{height:82px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(238,234,227,.94);backdrop-filter:blur(12px);z-index:20}.nav{display:flex;gap:25px;align-items:center}.nav a,.header-action{font-size:10px;letter-spacing:.12em;text-transform:uppercase;transition:opacity .2s}.nav a:hover,.header-action:hover{opacity:.55}.brand{font-size:25px;letter-spacing:.25em;font-weight:600;margin-left:.25em}.header-right{display:flex;justify-content:flex-end;gap:22px;align-items:center}.icon-btn{border:0;background:none;padding:8px;cursor:pointer;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.bag-count{display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:18px;height:18px;font-size:9px;margin-left:5px}.menu-toggle{display:none}.hero{padding:18px var(--pad) 0}.hero-frame{height:min(690px,69vw);min-height:470px;position:relative;overflow:hidden;background:#8d877e}.hero-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.38),transparent 65%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 45%)}.hero-frame img{object-position:center 43%;filter:saturate(.72)}.hero-copy{position:absolute;z-index:1;left:6.2%;bottom:9%;color:#fff;max-width:520px}.eyebrow{font-size:9px;letter-spacing:.22em;text-transform:uppercase}.hero h1{font:500 clamp(48px,8vw,112px)/.94 var(--serif);letter-spacing:-.045em;margin:20px 0 24px}.hero h1 em{font-weight:500}.hero-note{font-size:11px;line-height:1.7;max-width:250px;color:rgba(255,255,255,.82)}.light-link{display:inline-flex;align-items:center;gap:22px;border-bottom:1px solid rgba(255,255,255,.7);padding:0 0 10px;margin-top:28px;font-size:9px;letter-spacing:.17em;text-transform:uppercase}.arrow{font-size:17px;line-height:0;transition:transform .2s}.light-link:hover .arrow,.text-link:hover .arrow{transform:translateX(5px)}.hero-index{position:absolute;z-index:1;right:5%;bottom:8%;color:#fff;font-size:9px;letter-spacing:.15em}.intro-strip{padding:34px var(--pad) 70px;display:flex;justify-content:space-between;gap:30px;align-items:flex-start}.intro-strip p{font:italic 21px/1.4 var(--serif);max-width:470px;margin:0}.intro-meta{font-size:9px;line-height:1.8;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:right}.section{padding:0 var(--pad);margin-bottom:120px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.section-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}.section-title{font:500 clamp(36px,5vw,66px)/1 var(--serif);letter-spacing:-.04em;margin:12px 0 0}.text-link{display:inline-flex;align-items:center;gap:18px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px}.categories{display:grid;grid-template-columns:1.12fr .88fr 1fr;gap:12px;align-items:start}.category-card{position:relative;overflow:hidden;background:#d3ccc1}.category-card:nth-child(2){margin-top:65px}.category-card:nth-child(3){margin-top:25px}.category-image{height:clamp(260px,39vw,540px);overflow:hidden}.category-card:nth-child(2) .category-image{height:clamp(230px,31vw,430px)}.category-image img{transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.7)}.category-card:hover img{transform:scale(1.035)}.category-caption{display:flex;justify-content:space-between;padding:14px 2px 0;align-items:center}.category-caption span:first-child{font:italic 23px var(--serif)}.category-caption span:last-child{font-size:9px;letter-spacing:.14em;color:var(--muted)}.collection-band{background:#dcd5ca;padding:70px var(--pad);display:grid;grid-template-columns:.75fr 1.25fr;gap:6vw;align-items:center;margin-bottom:120px}.collection-copy .section-title{max-width:390px}.collection-copy p{font-size:11px;line-height:1.9;color:#625e57;max-width:300px;margin:25px 0}.collection-visual{display:grid;grid-template-columns:1fr .78fr;gap:12px;align-items:end}.collection-visual img:first-child{height:470px}.collection-visual img:last-child{height:330px;margin-bottom:-35px}.collection-visual div{overflow:hidden}.shop{margin-bottom:130px}.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:25px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{border:1px solid transparent;background:transparent;padding:9px 13px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}.filter-btn:hover,.filter-btn.active{border-color:var(--ink)}.shop-tools{display:flex;align-items:center;gap:15px}.search-wrap{display:flex;align-items:center;border-bottom:1px solid var(--line);gap:7px}.search-wrap input{width:125px;border:0;background:transparent;padding:8px 0;font-size:10px;outline:none}.sort-select{border:0;background:transparent;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:8px 0;outline-offset:4px}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px;row-gap:48px}.product-card{min-width:0;position:relative}.product-image{height:clamp(250px,34vw,440px);background:#ded9d0;position:relative;overflow:hidden}.product-card:nth-child(4n+2) .product-image{height:clamp(230px,30vw,390px);margin-top:38px}.product-card:nth-child(4n+3) .product-image{height:clamp(270px,36vw,465px);margin-top:4px}.product-card:nth-child(4n) .product-image{height:clamp(230px,30vw,390px);margin-top:48px}.product-image img{transition:transform .65s;filter:saturate(.75)}.product-card:hover .product-image img{transform:scale(1.04)}.product-tag{position:absolute;left:12px;top:12px;background:var(--paper);padding:7px 9px;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.quick-add{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(238,234,227,.94);border:0;padding:13px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transform:translateY(8px);opacity:0;transition:.25s}.product-card:hover .quick-add,.quick-add:focus{transform:translateY(0);opacity:1}.product-info{display:flex;justify-content:space-between;gap:10px;padding:12px 2px 0;font-size:10px}.product-name{letter-spacing:.04em}.product-category{color:var(--muted);font-size:9px;margin-top:5px}.product-price{white-space:nowrap}.empty-state{grid-column:1/-1;padding:70px 10px;text-align:center;font:italic 25px var(--serif);color:var(--muted)}.brand-story{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:#22221f;color:#eeeae3;margin-bottom:120px}.story-image{min-height:560px;overflow:hidden}.story-image img{filter:grayscale(35%);object-position:center 38%}.story-copy{padding:clamp(35px,7vw,100px);display:flex;flex-direction:column;justify-content:center}.story-copy .section-kicker{color:#aaa69f}.story-copy h2{font:500 clamp(40px,5vw,68px)/1.03 var(--serif);letter-spacing:-.04em;margin:22px 0}.story-copy p{max-width:360px;color:#b8b4ad;font-size:11px;line-height:2}.story-copy .text-link{align-self:flex-start;color:#eeeae3;border-color:#eeeae3;margin-top:22px}.looks{display:grid;grid-template-columns:1fr .78fr 1fr;gap:13px;align-items:start}.look{position:relative}.look:nth-child(2){margin-top:100px}.look:nth-child(3){margin-top:35px}.look img{height:clamp(280px,39vw,520px);filter:saturate(.72)}.look:nth-child(2) img{height:clamp(250px,32vw,430px)}.look-label{display:flex;justify-content:space-between;padding-top:12px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.newsletter{background:#d9d1c5;padding:75px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-bottom:0}.newsletter h2{font:500 clamp(36px,5vw,62px)/1 var(--serif);letter-spacing:-.04em;margin:13px 0}.newsletter p{font-size:10px;line-height:1.8;color:#625d55;max-width:310px}.newsletter-form{display:flex;border-bottom:1px solid var(--ink);max-width:470px;margin-left:auto;width:100%}.newsletter-form input{background:transparent;border:0;outline:none;padding:16px 0;flex:1;min-width:0;font-size:11px}.newsletter-form button{border:0;background:transparent;padding:0 5px 0 20px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.form-message{font-size:10px;margin-top:12px;min-height:15px}.footer{background:var(--ink);color:#eeeae3;padding:55px var(--pad) 25px}.footer-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;padding-bottom:65px}.footer-logo{font-size:25px;letter-spacing:.25em}.footer-note{font-size:10px;line-height:1.8;color:#aaa69f;max-width:190px;margin-top:18px}.footer-col h3{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#aaa69f;margin:0 0 20px}.footer-col a{display:block;font-size:10px;margin:0 0 13px;color:#eeeae3}.footer-col a:hover{color:#aaa69f}.footer-bottom{border-top:1px solid #44433f;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#8d8982;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:40;opacity:0;visibility:hidden;transition:.25s}.overlay.open{opacity:1;visibility:visible}.drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(480px,100%);background:var(--paper);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:25px;border-bottom:1px solid var(--line)}.drawer-head h2{font:500 28px var(--serif);margin:0}.close-btn{border:0;background:none;font-size:23px;cursor:pointer;padding:5px}.cart-items{padding:10px 25px;overflow:auto;flex:1}.cart-empty{text-align:center;padding:70px 0;font:italic 23px var(--serif);color:var(--muted)}.cart-item{display:grid;grid-template-columns:86px 1fr auto;gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}.cart-item img{height:112px;background:#ddd}.cart-item h3{font-size:10px;font-weight:500;margin:3px 0 7px}.cart-item p{font-size:9px;color:var(--muted);margin:0 0 12px}.qty{display:flex;align-items:center;gap:12px}.qty button{border:0;background:none;padding:3px;cursor:pointer}.qty span{font-size:10px}.remove-item{border:0;background:none;color:var(--muted);font-size:9px;text-decoration:underline;cursor:pointer;margin-top:9px;padding:0}.cart-item-price{font-size:10px;white-space:nowrap}.drawer-foot{padding:22px 25px 28px;border-top:1px solid var(--line)}.subtotal{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}.shipping-note{font-size:9px;color:var(--muted);margin-bottom:18px}.primary-btn{width:100%;border:1px solid var(--ink);background:var(--ink);color:white;padding:16px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:.2s}.primary-btn:hover{background:transparent;color:var(--ink)}.primary-btn:disabled{opacity:.4;cursor:not-allowed}.modal-wrap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:.2s}.modal-wrap.open{opacity:1;visibility:visible}.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55)}.modal{position:relative;background:var(--paper);width:min(520px,100%);max-height:90dvh;overflow:auto;padding:34px}.modal-head{display:flex;justify-content:space-between;align-items:start}.modal h2{font:500 34px var(--serif);margin:0 0 8px}.modal-intro{font-size:10px;color:var(--muted);line-height:1.7;margin:0 0 24px}.field{margin-bottom:16px}.field label{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}.field input,.field textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;outline:none;font-size:11px;border-radius:0}.field input:focus,.field textarea:focus{border-color:var(--ink)}.order-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;margin-top:8px;font-size:11px}.success{display:none;padding:30px 0;text-align:center}.success h3{font:italic 29px var(--serif);font-weight:500}.success p{font-size:11px;color:var(--muted);line-height:1.8}.size-modal{width:min(410px,100%)}.size-options{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.size-option{width:48px;height:44px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:10px}.size-option.selected,.size-option:hover{background:var(--ink);color:white;border-color:var(--ink)}.size-help{font-size:9px;color:var(--muted);line-height:1.7}.toast{position:fixed;z-index:70;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:13px 20px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}:focus-visible{outline:2px solid #8d7255;outline-offset:3px}
+@media(max-width:900px){.header{height:72px}.nav{gap:14px}.nav a{font-size:9px}.header-right{gap:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:35px}.product-card:nth-child(n) .product-image{height:clamp(280px,58vw,490px);margin-top:0}.quick-add{opacity:1;transform:none}.collection-band{grid-template-columns:1fr;gap:35px}.collection-visual img:first-child{height:400px}.collection-visual img:last-child{height:290px}.brand-story{min-height:460px}.story-image{min-height:460px}.footer-top{grid-template-columns:1fr 1fr}.shop-toolbar{align-items:flex-start;flex-direction:column}.shop-tools{width:100%;justify-content:space-between}}
+@media(max-width:600px){:root{--pad:18px}.announcement{font-size:8px;letter-spacing:.13em}.header{grid-template-columns:40px 1fr 80px;height:66px}.menu-toggle{display:block}.nav{display:none;position:absolute;left:0;right:0;top:66px;background:var(--paper);padding:20px var(--pad);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.nav.open{display:flex}.brand{font-size:21px;text-align:center}.header-right{gap:5px}.header-action.search-label{display:none}.hero{padding-top:10px}.hero-frame{height:590px;min-height:0}.hero-frame img{object-position:58% center}.hero-copy{left:7%;right:7%;bottom:8%}.hero h1{font-size:58px}.hero-note{font-size:10px}.hero-index{display:none}.intro-strip{padding:25px var(--pad) 60px;display:block}.intro-strip p{font-size:19px}.intro-meta{text-align:left;margin-top:18px}.section{margin-bottom:80px}.section-head{align-items:end}.section-title{font-size:42px}.section-head .text-link{font-size:8px;gap:7px}.categories{grid-template-columns:1fr 1fr;gap:10px}.category-card:nth-child(2){margin-top:45px}.category-card:nth-child(3){grid-column:1/-1;margin:0 15% 0 0}.category-image,.category-card:nth-child(2) .category-image{height:260px}.category-card:nth-child(3) .category-image{height:300px}.category-caption span:first-child{font-size:20px}.collection-band{padding-top:50px;padding-bottom:65px;margin-bottom:80px}.collection-visual{gap:8px}.collection-visual img:first-child{height:310px}.collection-visual img:last-child{height:220px;margin-bottom:-20px}.shop{margin-bottom:85px}.shop-toolbar{gap:10px}.filters{gap:2px}.filter-btn{padding:8px 9px;font-size:8px}.search-wrap input{width:105px}.product-grid{column-gap:9px;row-gap:27px}.product-card:nth-child(n) .product-image{height:clamp(225px,68vw,340px)}.product-info{font-size:9px;gap:5px}.product-category{font-size:8px}.product-price{font-size:9px}.quick-add{font-size:8px;padding:11px}.brand-story{grid-template-columns:1fr;margin-bottom:85px}.story-image{min-height:390px;height:390px}.story-copy{padding:45px 28px 55px}.looks{grid-template-columns:1fr 1fr;gap:10px}.look:nth-child(2){margin-top:45px}.look:nth-child(3){grid-column:1/-1;margin:0 17% 0 0}.look img,.look:nth-child(2) img{height:260px}.look:nth-child(3) img{height:310px}.newsletter{grid-template-columns:1fr;padding-top:55px;padding-bottom:55px;gap:20px}.newsletter-form{margin:0}.footer{padding-top:45px}.footer-top{grid-template-columns:1fr 1fr;gap:35px 20px;padding-bottom:45px}.footer-top>div:first-child{grid-column:1/-1}.footer-bottom{font-size:7px;flex-wrap:wrap}.modal{padding:25px 20px}.drawer-head,.cart-items{padding-left:18px;padding-right:18px}.drawer-foot{padding-left:18px;padding-right:18px}}
+@media(max-width:380px){.hero h1{font-size:50px}.header-right .icon-btn{font-size:8px;padding:5px}.product-card:nth-child(n) .product-image{height:220px}.filter-btn{padding:7px 6px;letter-spacing:.07em}.section-title{font-size:37px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="announcement">Complimentary delivery on orders over 35 000 ₸ · Concept store</div>
+<header class="header">
+  <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  <nav class="nav" id="mainNav" aria-label="Главная навигация">
+    <a href="#catalog">Каталог</a><a href="#collections">Коллекции</a><a href="#about">О бренде</a>
+  </nav>
+  <a class="brand" href="#" aria-label="ATELIER — на главную">ATELIER</a>
+  <div class="header-right">
+    <button class="icon-btn header-action search-label" id="focusSearch">Поиск</button>
+    <button class="icon-btn" id="openCart" aria-label="Открыть корзину">Сумка <span class="bag-count" id="bagCount">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="Новая коллекция">
+  <div class="hero-frame">
+    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85" alt="Модель в минималистичном образе из новой коллекции" fetchpriority="high">
+    <div class="hero-copy">
+      <div class="eyebrow">Collection 02 / Autumn — Winter 26</div>
+      <h1>Quiet<br><em>confidence.</em></h1>
+      <div class="hero-note">Форма, фактура и свобода движения. Гардероб, который говорит негромко.</div>
+      <a class="light-link" href="#catalog">Открыть коллекцию <span class="arrow">↗</span></a>
+    </div>
+    <div class="hero-index">01 — 04 &nbsp; / &nbsp; THE NEW EDIT</div>
+  </div>
+</section>
+
+<div class="intro-strip">
+  <p>«Меньше вещей. Больше смысла.<br>Стиль начинается с ощущения».</p>
+  <div class="intro-meta">ATELIER STUDIO<br>Designed for everyday rituals<br>Independent concept · 2026</div>
+</div>
+
+<section class="section" id="collections">
+  <div class="section-head"><div><div class="section-kicker">01 / Explore</div><h2 class="section-title">Найди своё.</h2></div><a class="text-link" href="#catalog">Весь каталог <span class="arrow">↗</span></a></div>
+  <div class="categories">
+    <a class="category-card" href="#catalog" data-category-link="clothing"><div class="category-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Женская одежда в нейтральных оттенках" loading="lazy"></div><div class="category-caption"><span>Одежда</span><span>01 / 03</span></div></a>
+    <a class="category-card" href="#catalog" data-category-link="shoes"><div class="category-image"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" alt="Минималистичная обувь" loading="lazy"></div><div class="category-caption"><span>Обувь</span><span>02 / 03</span></div></a>
+    <a class="category-card" href="#catalog" data-category-link="accessories"><div class="category-image"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="Кожаные аксессуары" loading="lazy"></div><div class="category-caption"><span>Аксессуары</span><span>03 / 03</span></div></a>
+  </div>
+</section>
+
+<section class="collection-band">
+  <div class="collection-copy"><div class="section-kicker">02 / New collection</div><h2 class="section-title">The art of<br><em>being simple.</em></h2><p>Новая капсула построена вокруг чистых линий, тактильных материалов и оттенков, которые легко сочетаются между собой.</p><a class="text-link" href="#catalog">Смотреть новинки <span class="arrow">↗</span></a></div>
+  <div class="collection-visual"><div><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1000&q=82" alt="Образ в светлом пальто" loading="lazy"></div><div><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=82" alt="Редакционный fashion-образ" loading="lazy"></div></div>
+</section>
+
+<section class="section shop" id="catalog">
+  <div class="section-head"><div><div class="section-kicker">03 / Curated wardrobe</div><h2 class="section-title">Избранное.</h2></div><div class="section-kicker" id="resultCount">12 предметов</div></div>
+  <div class="shop-toolbar">
+    <div class="filters" role="group" aria-label="Фильтр по категории">
+      <button class="filter-btn active" data-filter="all">Все</button><button class="filter-btn" data-filter="clothing">Одежда</button><button class="filter-btn" data-filter="shoes">Обувь</button><button class="filter-btn" data-filter="accessories">Аксессуары</button>
+    </div>
+    <div class="shop-tools">
+      <label class="search-wrap" aria-label="Поиск товаров"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти предмет..." autocomplete="off"></label>
+      <select class="sort-select" id="sortSelect" aria-label="Сортировка"><option value="popular">Популярное</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select>
+    </div>
+  </div>
+  <div class="product-grid" id="productGrid" aria-live="polite"></div>
+</section>
+
+<section class="brand-story" id="about">
+  <div class="story-image"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=85" alt="Портрет модели в эстетике ATELIER" loading="lazy"></div>
+  <div class="story-copy"><div class="section-kicker">04 / Our point of view</div><h2>Одежда — это<br><em>личное.</em></h2><p>ATELIER — концепция независимого бренда о внимании к деталям и свободе быть собой. Мы верим в продуманный гардероб, спокойную палитру и вещи, которые остаются актуальными вне сезона.</p><a class="text-link" href="#newsletter">Быть ближе <span class="arrow">↗</span></a></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><div class="section-kicker">05 / Styled by atelier</div><h2 class="section-title">Формы и сочетания.</h2></div><div class="section-kicker">Visual notes · 01—03</div></div>
+  <div class="looks">
+    <div class="look"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Повседневный городской образ" loading="lazy"><div class="look-label"><span>Everyday uniform</span><span>01</span></div></div>
+    <div class="look"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=800&q=80" alt="Минималистичная подборка одежды" loading="lazy"><div class="look-label"><span>Soft structure</span><span>02</span></div></div>
+    <div class="look"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80" alt="Монохромный fashion-образ" loading="lazy"><div class="look-label"><span>New perspective</span><span>03</span></div></div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div><div class="section-kicker">Letters from atelier</div><h2>Оставайся<br><em>в курсе.</em></h2><p>Новые коллекции, визуальные истории и заметки студии — без лишнего шума.</p></div>
+  <div><form class="newsletter-form" id="newsletterForm"><label for="newsletterEmail" class="visually-hidden"></label><input id="newsletterEmail" type="email" placeholder="Твой e-mail" required aria-label="Твой e-mail"><button type="submit">Подписаться ↗</button></form><div class="form-message" id="newsletterMessage" role="status"></div></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div><a href="#" class="footer-logo">ATELIER</a><div class="footer-note">A considered wardrobe for everyday life. Independent concept, 2026.</div></div>
+    <div class="footer-col"><h3>Навигация</h3><a href="#catalog">Каталог</a><a href="#collections">Коллекции</a><a href="#about">О бренде</a></div>
+    <div class="footer-col"><h3>Помощь</h3><a href="#catalog">Размерная сетка</a><a href="#newsletter">Доставка и оплата</a><a href="#newsletter">Связаться с нами</a></div>
+    <div class="footer-col"><h3>Следи за нами</h3><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></div>
+  </div>
+  <div class="footer-bottom"><span>© ATELIER 2026 · Concept brand / Demo store</span><span>Made with attention to detail</span><span>Privacy · Terms</span></div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
+  <div class="drawer-head"><h2>Твоя сумка <span id="drawerCount">(0)</span></h2><button class="close-btn" id="closeCart" aria-label="Закрыть корзину">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot"><div class="subtotal"><span>Итого</span><strong id="cartTotal">0 ₸</strong></div><div class="shipping-note">Доставка рассчитывается при подтверждении заказа.</div><button class="primary-btn" id="checkoutBtn">Перейти к оформлению</button></div>
+</aside>
+
+<div class="modal-wrap" id="sizeModal" role="dialog" aria-modal="true" aria-labelledby="sizeTitle">
+  <div class="modal-backdrop" data-close="size"></div><div class="modal size-modal"><div class="modal-head"><div><div class="section-kicker">Select your fit</div><h2 id="sizeTitle">Выбери размер</h2></div><button class="close-btn" data-close="size" aria-label="Закрыть">×</button></div><div class="size-options" id="sizeOptions"></div><p class="size-help">Размеры представлены для демонстрации концепции магазина. Перед покупкой сверяйся с фактическими замерами изделия.</p><button class="primary-btn" id="confirmSize" disabled>Добавить в сумку</button></div>
+</div>
+
+<div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal-backdrop" data-close="checkout"></div><div class="modal">
+    <div id="checkoutFormView"><div class="modal-head"><div><div class="section-kicker">Almost yours</div><h2 id="checkoutTitle">Оформление.</h2></div><button class="close-btn" data-close="checkout" aria-label="Закрыть">×</button></div><p class="modal-intro">Оставь контактные данные — это демонстрационная форма, реальная оплата и отправка заказа не выполняются.</p>
+      <form id="orderForm">
+        <div class="field"><label for="customerName">Имя</label><input id="customerName" name="name" required minlength="2" placeholder="Как к тебе обращаться?"></div>
+        <div class="field"><label for="customerPhone">Телефон</label><input id="customerPhone" name="phone" type="tel" required placeholder="+7 700 000 00 00" pattern="[\+0-9\s\-\(\)]{10,18}"></div>
+        <div class="field"><label for="customerEmail">E-mail</label><input id="customerEmail" name="email" type="email" required placeholder="name@example.com"></div>
+        <div class="field"><label for="customerComment">Комментарий к заказу · необязательно</label><textarea id="customerComment" name="comment" rows="2" placeholder="Пожелания по заказу"></textarea></div>
+        <div class="order-total"><span>К оплате</span><strong id="checkoutTotal">0 ₸</strong></div><button class="primary-btn" type="submit">Подтвердить демо-заказ</button>
+      </form>
+    </div>
+    <div class="success" id="orderSuccess"><div class="section-kicker">Thank you</div><h3>Заявка оформлена.</h3><p>Это демонстрационный сценарий: заказ не отправлен продавцу, оплата не списана. Корзина будет очищена на этом устройстве.</p><button class="primary-btn" id="finishOrder">Вернуться к покупкам</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const products = [
+    {id:1,name:"Пальто Line",price:68900,category:"clothing",label:"New",pop:98,sizes:["XS","S","M","L"],image:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80"},
+    {id:2,name:"Рубашка Form",price:24900,category:"clothing",label:"Bestseller",pop:96,sizes:["XS","S","M","L"],image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=80"},
+    {id:3,name:"Сумка Frame",price:42900,category:"accessories",label:"New",pop:92,sizes:["One size"],image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80"},
+    {id:4,name:"Брюки Soft",price:31900,category:"clothing",label:"",pop:89,sizes:["XS","S","M","L"],image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80"},
+    {id:5,name:"Лоферы Mono",price:45900,category:"shoes",label:"",pop:87,sizes:["36","37","38","39","40"],image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80"},
+    {id:6,name:"Трикотаж Calm",price:28900,category:"clothing",label:"New",pop:85,sizes:["XS","S","M","L"],image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80"},
+    {id:7,name:"Очки Shade",price:15900,category:"accessories",label:"",pop:81,sizes:["One size"],image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80"},
+    {id:8,name:"Платье Muse",price:37900,category:"clothing",label:"",pop:79,sizes:["XS","S","M","L"],image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80"},
+    {id:9,name:"Кеды Studio",price:34900,category:"shoes",label:"Bestseller",pop:77,sizes:["36","37","38","39","40"],image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"},
+    {id:10,name:"Ремень Edge",price:12900,category:"accessories",label:"",pop:73,sizes:["S","M","L"],image:"https://images.unsplash.com/photo-1624222247344-550fb8d5f2c4?auto=format&fit=crop&w=900&q=80"},
+    {id:11,name:"Жакет Structure",price:54900,category:"clothing",label:"Limited",pop:70,sizes:["XS","S","M","L"],image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80"},
+    {id:12,name:"Ботильоны Form",price:59900,category:"shoes",label:"",pop:68,sizes:["36","37","38","39","40"],image:"https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=900&q=80"}
+  ];
+  const categoryNames={clothing:"Одежда",shoes:"Обувь",accessories:"Аксессуары"};
+  const money=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₸";
+  const $=s=>document.querySelector(s);
+  const grid=$("#productGrid"), overlay=$("#overlay"), drawer=$("#cartDrawer"), toast=$("#toast");
+  let filter="all", search="", sort="popular", pendingProduct=null, pendingSize=null, toastTimer;
+  let cart=loadCart();
+
+  function loadCart(){try{const saved=JSON.parse(localStorage.getItem("atelier-cart")||"[]");return Array.isArray(saved)?saved.filter(x=>products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0&&products.find(p=>p.id===x.id).sizes.includes(x.size)):[]}catch{return []}}
+  function saveCart(){try{localStorage.setItem("atelier-cart",JSON.stringify(cart))}catch{showToast("Не удалось сохранить корзину")}}
+  function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
+  function renderProducts(){
+    let list=products.filter(p=>(filter==="all"||p.category===filter)&&(`${p.name} ${categoryNames[p.category]}`.toLowerCase().includes(search)));
+    if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>b.pop-a.pop);
+    $("#resultCount").textContent=`${list.length} ${list.length===1?"предмет":list.length<5?"предмета":"предметов"}`;
+    if(!list.length){grid.innerHTML='<div class="empty-state">Ничего не найдено.<br><span style="font:10px DM Sans,sans-serif">Попробуй изменить запрос или фильтр.</span></div>';return}
+    grid.innerHTML=list.map(p=>`<article class="product-card">
+      <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=75'">${p.label?`<span class="product-tag">${p.label}</span>`:""}<button class="quick-add" data-add="${p.id}" aria-label="Выбрать размер для товара ${p.name}">Выбрать размер +</button></div>
+      <div class="product-info"><div><div class="product-name">${p.name}</div><div class="product-category">${categoryNames[p.category]}</div></div><div class="product-price">${money(p.price)}</div></div>
+    </article>`).join("");
+  }
+  function cartCount(){return cart.reduce((n,x)=>n+x.qty,0)}
+  function renderCart(){
+    $("#bagCount").textContent=cartCount();$("#drawerCount").textContent=`(${cartCount()})`;
+    $("#cartTotal").textContent=money(cart.reduce((n,x)=>n+products.find(p=>p.id===x.id).price*x.qty,0));
+    $("#checkoutTotal").textContent=$("#cartTotal").textContent;
+    $("#checkoutBtn").disabled=!cart.length;
+    if(!cart.length){$("#cartItems").innerHTML='<div class="cart-empty">Твоя сумка пока пуста.</div>';return}
+    $("#cartItems").innerHTML=cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="cart-item"><img src="${p.image}" alt="${p.name}"><div><h3>${p.name}</h3><p>${item.size} · ${money(p.price)}</p><div class="qty"><button data-qty="${p.id}|${item.size}|-1" aria-label="Уменьшить количество">−</button><span>${item.qty}</span><button data-qty="${p.id}|${item.size}|1" aria-label="Увеличить количество">+</button></div><button class="remove-item" data-remove="${p.id}|${item.size}">Удалить</button></div><div class="cart-item-price">${money(p.price*item.qty)}</div></div>`}).join("");
+  }
+  function addToCart(){
+    const found=cart.find(x=>x.id===pendingProduct.id&&x.size===pendingSize);
+    if(found)found.qty++;else cart.push({id:pendingProduct.id,size:pendingSize,qty:1});
+    saveCart();renderCart();$("#sizeModal").classList.remove("open");pendingProduct=null;pendingSize=null;showToast("Добавлено в сумку");
+  }
+  function openDrawer(){overlay.classList.add("open");drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");document.body.classList.add("lock");$("#closeCart").focus()}
+  function closeDrawer(){overlay.classList.remove("open");drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("lock")}
+  function openSize(id){
+    pendingProduct=products.find(p=>p.id===id);pendingSize=null;$("#sizeTitle").textContent=pendingProduct.name;$("#confirmSize").disabled=true;
+    $("#sizeOptions").innerHTML=pendingProduct.sizes.map(s=>`<button class="size-option" type="button" data-size="${s}">${s}</button>`).join("");
+    $("#sizeModal").classList.add("open");document.body.classList.add("lock");
+  }
+  function closeModal(id){$("#"+id).classList.remove("open");if(!drawer.classList.contains("open"))document.body.classList.remove("lock")}
+  document.addEventListener("click",e=>{
+    const add=e.target.closest("[data-add]");if(add){openSize(Number(add.dataset.add));return}
+    const size=e.target.closest("[data-size]");if(size){pendingSize=size.dataset.size;document.querySelectorAll(".size-option").forEach(b=>b.classList.toggle("selected",b===size));$("#confirmSize").disabled=false;return}
+    const qty=e.target.closest("[data-qty]");if(qty){const [id,s,delta]=qty.dataset.qty.split("|");const item=cart.find(x=>x.id===Number(id)&&x.size===s);if(item){item.qty+=Number(delta);if(item.qty<=0)cart=cart.filter(x=>x!==item);saveCart();renderCart()}return}
+    const remove=e.target.closest("[data-remove]");if(remove){const [id,s]=remove.dataset.remove.split("|");cart=cart.filter(x=>!(x.id===Number(id)&&x.size===s));saveCart();renderCart();return}
+    const close=e.target.closest("[data-close]");if(close){closeModal(close.dataset.close==="size"?"sizeModal":"checkoutModal");return}
+    const cat=e.target.closest("[data-category-link]");if(cat){filter=cat.dataset.categoryLink;document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));renderProducts()}
+  });
+  $("#confirmSize").addEventListener("click",addToCart);
+  $("#openCart").addEventListener("click",openDrawer);$("#closeCart").addEventListener("click",closeDrawer);overlay.addEventListener("click",closeDrawer);
+  $("#checkoutBtn").addEventListener("click",()=>{if(!cart.length)return;closeDrawer();$("#checkoutModal").classList.add("open");document.body.classList.add("lock")});
+  document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===btn));renderProducts()}));
+  $("#searchInput").addEventListener("input",e=>{search=e.target.value.trim().toLowerCase();renderProducts()});
+  $("#sortSelect").addEventListener("change",e=>{sort=e.target.value;renderProducts()});
+  $("#focusSearch").addEventListener("click",()=>{$("#searchInput").focus();$("#catalog").scrollIntoView({behavior:"smooth"})});
+  $("#menuToggle").addEventListener("click",()=>{const open=$("#mainNav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open));$("#menuToggle").textContent=open?"×":"☰"});
+  $("#mainNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false");$("#menuToggle").textContent="☰"}));
+  $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();const email=$("#newsletterEmail");if(!email.checkValidity()){email.reportValidity();return}$("#newsletterMessage").textContent="Спасибо! В демо-версии подписка не отправляется на сервер.";email.value=""});
+  $("#orderForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;$("#checkoutFormView").style.display="none";$("#orderSuccess").style.display="block";cart=[];saveCart();renderCart()});
+  $("#finishOrder").addEventListener("click",()=>{closeModal("checkoutModal");$("#checkoutFormView").style.display="block";$("#orderSuccess").style.display="none";window.scrollTo({top:0,behavior:"smooth"})});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeModal("sizeModal");closeModal("checkoutModal")}});
+  renderProducts();renderCart();
+})();
+</script>
+</body>
+</html>

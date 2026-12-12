@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отзывы: RUMYAN1X</title>
+  <meta name="description" content="Отзывы о сотрудничестве с веб-разработчиком RUMYAN1X. Публикуются только с согласия авторов.">
+  <link rel="canonical" href="https://teezya.github.io/portfolio/reviews.html">
+  <meta name="theme-color" content="#101923">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RUMYAN1X">
+  <meta property="og:url" content="https://teezya.github.io/portfolio/reviews.html">
+  <meta property="og:title" content="Отзывы: RUMYAN1X">
+  <meta property="og:description" content="Отзывы о сотрудничестве с веб-разработчиком RUMYAN1X. Публикуются только с согласия авторов.">
+  <meta property="og:image" content="https://teezya.github.io/portfolio/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RUMYAN1X, независимый веб-разработчик">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/brand/touch-icon.png">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reviews.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="script.js" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="reviews.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="RUMYAN1X, на главную"><img src="assets/brand/mark-on-dark.svg" alt="" width="53" height="35"><span>RUMYAN1X</span></a>
+      <nav class="desktop-nav" aria-label="Основная навигация"><a href="index.html#services">Услуги</a><a href="index.html#projects">Проекты</a><a href="index.html#about">Обо мне</a><a href="index.html#process">Процесс</a><a href="index.html#stack">Технологии</a><a href="index.html#contact">Контакты</a></nav>
+      <a class="button button-small button-glass header-cta" href="index.html#contact">Обсудить проект</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация" hidden><a href="index.html#services">Услуги</a><a href="index.html#projects">Проекты</a><a href="index.html#about">Обо мне</a><a href="index.html#process">Процесс</a><a href="index.html#stack">Технологии</a><a href="index.html#contact">Контакты</a><a class="button button-primary" href="index.html#contact">Обсудить проект</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head"><div class="container"><h1>Отзывы о совместной работе</h1><p>Публикую только реальные отзывы и только с согласия авторов. Вымышленных рекомендаций и оценок здесь нет.</p></div></section>
+    <section aria-label="Опубликованные отзывы"><div class="container"><div class="reviews-grid" id="reviews-list" aria-live="polite"><div class="reviews-empty"><h2>Пока нет опубликованных отзывов</h2><p>Если мы уже работали вместе, первый отзыв может быть вашим.</p><a class="button button-glass" href="#leave-review">Оставить отзыв</a></div></div></div></section>
+    <section class="section" id="leave-review" aria-labelledby="leave-title"><div class="container review-layout">
+      <div><h2 id="leave-title">Расскажите, как всё прошло</h2><p id="review-how">Форма подготовит текст отзыва и откроет Telegram. На сайте он появится после проверки.</p></div>
+      <form class="contact-form review-form" id="review-form" action="https://t.me/barsikmachi" method="get" target="_blank">
+        <div class="field"><label for="r-name">Ваше имя</label><input id="r-name" name="name" autocomplete="name" maxlength="70" required placeholder="Как к вам обращаться"></div>
+        <div class="field"><label for="r-project">Проект или задача</label><input id="r-project" name="project" maxlength="100" required placeholder="Например, сайт для бизнеса"></div>
+        <div class="field field-wide"><label for="r-rating">Оценка сотрудничества</label><select id="r-rating" name="rating" required><option value="">Выберите оценку</option><option value="5">5, отлично</option><option value="4">4, хорошо</option><option value="3">3, нормально</option><option value="2">2, есть замечания</option><option value="1">1, плохо</option></select></div>
+        <div class="field field-wide"><label for="r-review">Ваш отзыв <span>(от 20 символов)</span></label><textarea id="r-review" name="review" rows="5" minlength="20" maxlength="900" required placeholder="Что понравилось? Что можно улучшить? Какой результат получили?"></textarea></div>
+        <label class="consent field-wide"><input type="checkbox" name="permission" required><span>Разрешаю связаться со мной по поводу отзыва и опубликовать его на сайте после проверки.</span></label>
+        <button class="button button-primary field-wide" type="submit">Подготовить отзыв</button>
+        <p class="form-feedback field-wide" id="form-feedback" role="status"></p>
+      </form>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-branch" src="assets/brand/branch-on-dark.svg" width="1426" height="945" alt="" loading="lazy" decoding="async">
+    <div class="container footer-main">
+      <div><a class="footer-name" href="index.html" aria-label="RUMYAN1X, на главную">RUMYAN1X</a><p lang="en">Independent Web Developer<br>Kazakhstan / Worldwide</p></div>
+      <nav aria-label="Разделы"><a href="index.html#services">Услуги</a><a href="index.html#projects">Проекты</a><a href="index.html#about">Обо мне</a><a href="index.html#process">Процесс</a><a href="index.html#stack">Технологии</a><a href="index.html#contact">Контакты</a></nav>
+      <nav aria-label="Ещё"><a href="designs.html">Макеты</a><a href="reviews.html" aria-current="page">Отзывы</a></nav>
+      <nav aria-label="Соцсети"><a href="https://t.me/barsikmachi" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.instagram.com/rumyanex/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://github.com/Teezya" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+    </div>
+    <div class="container footer-legal"><span>© <span id="year">2026</span> RUMYAN1X</span><a href="#top">Наверх</a></div>
+  </footer>
+</body>
+</html>

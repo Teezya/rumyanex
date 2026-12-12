@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9df">
+  <meta name="description" content="FORMA Studio — пространство красоты, ухода и индивидуального подхода.">
+  <title>FORMA Studio — пространство красоты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#eeeae1;--cream:#e5dfd3;--sand:#c8b9a4;--ink:#30271f;--muted:#766c60;--line:rgba(48,39,31,.18);--white:#f8f6f1;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--display:"Manrope",Arial,sans-serif;--wrap:1240px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}body.locked{overflow:hidden}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{color:inherit}.wrap{width:min(var(--wrap),calc(100% - 64px));margin-inline:auto}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}.section{padding:118px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2{font:400 clamp(38px,5vw,66px)/1.02 var(--serif);letter-spacing:-.04em;margin:13px 0 0}.section-head p{max-width:330px;color:var(--muted);margin:0;font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--white);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,transform .25s;cursor:pointer}.btn:hover{background:transparent;color:var(--ink);transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8a6e4f;outline-offset:4px}.btn.light{background:transparent;color:var(--ink)}.btn.light:hover{background:var(--ink);color:var(--white)}.arrow{font-size:17px;line-height:1}.site-header{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(238,234,225,.94);backdrop-filter:blur(14px)}.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.brand{font:600 25px/1 var(--display);letter-spacing:.19em}.brand span{font:400 9px var(--sans);letter-spacing:.24em;display:block;margin-top:7px;color:var(--muted)}.nav{display:flex;gap:30px;align-items:center}.nav a,.header-book{font-size:10px;text-transform:uppercase;letter-spacing:.12em;transition:opacity .2s}.nav a:hover,.header-book:hover{opacity:.55}.header-right{display:flex;justify-content:flex-end;align-items:center;gap:25px}.header-book{border-bottom:1px solid var(--ink);padding-bottom:5px}.menu-toggle{display:none;border:0;background:none;padding:10px;cursor:pointer}.menu-toggle span{display:block;width:22px;height:1px;background:var(--ink);margin:6px}
+    .hero{padding:34px 0 0}.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;min-height:630px;align-items:stretch}.hero-copy{padding:68px 7% 55px 0;display:flex;flex-direction:column;justify-content:space-between}.hero-kicker{display:flex;align-items:center;gap:12px}.hero-kicker:before{content:"";width:34px;height:1px;background:var(--sand)}.hero h1{font:400 clamp(58px,8vw,112px)/.91 var(--serif);letter-spacing:-.065em;margin:52px 0 26px}.hero h1 em{font-weight:400;color:#9b8871}.hero-desc{max-width:345px;color:var(--muted);font-size:14px;margin:0 0 34px}.hero-bottom{display:flex;align-items:center;gap:28px}.hero-note{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.hero-image{position:relative;min-height:630px;overflow:hidden;background:#c9bdae}.hero-image img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.hero-image:hover img{transform:scale(1.035)}.image-stamp{position:absolute;bottom:26px;left:26px;background:var(--paper);padding:14px 18px;font-size:9px;letter-spacing:.16em;text-transform:uppercase}.hero-index{position:absolute;right:25px;top:25px;color:white;font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl}
+    .intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:10%;align-items:start}.intro-aside{padding-top:10px}.intro-aside .eyebrow{margin-bottom:18px}.intro-aside p{max-width:220px;color:var(--muted);font-size:13px}.intro-main h2{font:400 clamp(35px,5vw,64px)/1.12 var(--serif);letter-spacing:-.04em;margin:0 0 28px;max-width:800px}.intro-main h2 em{color:#9b8871;font-weight:400}.intro-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.intro-bottom p{max-width:430px;color:var(--muted);font-size:13px;margin:0}
+    .services{background:var(--cream)}.service-filters{display:flex;gap:9px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:10px 16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:var(--ink);border-color:var(--ink);color:var(--white)}.service-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:8%}.service-aside{position:relative;min-height:480px}.service-aside img{height:430px}.service-aside-note{position:absolute;right:-15px;bottom:0;background:var(--paper);padding:20px 23px;max-width:190px;font:italic 17px/1.3 var(--serif)}.service-list{border-top:1px solid var(--line)}.service-item{display:grid;grid-template-columns:45px 1fr auto;gap:15px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .25s}.service-item:hover{padding-left:9px}.service-num{font-size:10px;color:var(--muted)}.service-name{font:400 25px/1.2 var(--serif)}.service-meta{font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:5px}.service-price{font-size:12px;white-space:nowrap}.service-book{border:0;background:none;font-size:20px;margin-left:12px;cursor:pointer;transition:transform .2s}.service-book:hover{transform:translateX(4px)}.service-item[hidden]{display:none}
+    .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.price-column h3{font:400 32px var(--serif);margin:0 0 22px}.price-row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:15px 0;font-size:13px}.price-row span:last-child{white-space:nowrap;color:var(--muted)}.price-foot{font-size:11px;color:var(--muted);margin-top:26px}
+    .team{background:#ded6c9}.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.team-card:nth-child(2){margin-top:58px}.team-photo{height:420px;overflow:hidden;background:#c8b9a4}.team-photo img{transition:transform .8s}.team-card:hover img{transform:scale(1.04)}.team-info{display:flex;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid var(--line);margin-top:14px}.team-info h3{font:400 23px var(--serif);margin:0}.team-info p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:5px 0}.team-no{font-size:10px;color:var(--muted)}
+    .gallery-grid{display:grid;grid-template-columns:1.05fr .72fr 1.05fr;grid-template-rows:260px 240px;gap:15px}.gallery-item{position:relative;overflow:hidden;background:var(--cream);cursor:zoom-in}.gallery-item:nth-child(1){grid-row:span 2}.gallery-item:nth-child(2){margin-top:35px}.gallery-item:nth-child(3){grid-row:span 2}.gallery-item:nth-child(4){margin-bottom:35px}.gallery-item img{transition:transform .8s}.gallery-item:hover img{transform:scale(1.05)}.gallery-label{position:absolute;left:14px;bottom:14px;background:var(--paper);padding:7px 11px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+    .reviews{background:var(--ink);color:var(--paper)}.reviews .eyebrow,.reviews .section-head p{color:#b9ad9d}.reviews .section-head h2{color:var(--paper)}.review-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center}.review-main{border-top:1px solid rgba(238,234,225,.3);padding-top:28px}.quote-mark{font:90px/.7 var(--serif);color:#a99377}.review-main blockquote{font:400 clamp(27px,3.7vw,46px)/1.2 var(--serif);margin:24px 0 35px;max-width:740px}.review-author{display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c6b9a8}.review-side{border-left:1px solid rgba(238,234,225,.25);padding-left:32px}.review-side p{font:400 21px/1.35 var(--serif);color:#ded5c9}.review-disclaimer{font-size:10px;color:#a99c8c;margin-top:24px}
+    .booking{background:#e4ded2}.booking-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%}.booking-copy h2{font:400 clamp(43px,5vw,66px)/1 var(--serif);letter-spacing:-.04em;margin:17px 0 24px}.booking-copy p{max-width:310px;color:var(--muted);font-size:13px}.booking-details{margin-top:55px;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:23px 18px}.field{display:flex;flex-direction:column;gap:9px}.field.full{grid-column:1/-1}.field label{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}.field input,.field select{width:100%;height:48px;border:0;border-bottom:1px solid #a99d8e;background:transparent;color:var(--ink);border-radius:0;padding:0 2px;outline:none}.field input:focus,.field select:focus{border-color:var(--ink)}.field input::placeholder{color:#a69b8e}.form-note{grid-column:1/-1;font-size:10px;color:var(--muted);margin:-6px 0 0}.booking-form .btn{grid-column:1/-1;justify-self:start;margin-top:8px}.form-error{grid-column:1/-1;color:#8c3c2d;font-size:12px;min-height:16px}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%}.contact-copy h2{font:400 clamp(40px,5vw,62px)/1.03 var(--serif);margin:15px 0 30px}.contact-line{border-top:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:20px;font-size:12px}.contact-line span:first-child{color:var(--muted)}.map-panel{min-height:390px;position:relative;overflow:hidden;background:#d9d1c4;display:flex;align-items:center;justify-content:center}.map-panel:before,.map-panel:after{content:"";position:absolute;width:150%;height:1px;background:rgba(111,99,82,.28);transform:rotate(-28deg)}.map-panel:after{transform:rotate(38deg)}.map-lines{position:absolute;inset:-40px;background:repeating-linear-gradient(25deg,transparent 0 54px,rgba(111,99,82,.12) 55px 57px,transparent 58px 95px),repeating-linear-gradient(112deg,transparent 0 80px,rgba(111,99,82,.12) 81px 83px,transparent 84px 140px)}.map-pin{position:relative;z-index:1;text-align:center;background:var(--paper);padding:22px 28px;box-shadow:0 12px 35px #51463820}.pin-dot{width:10px;height:10px;border-radius:50%;background:#806b52;margin:0 auto 12px;box-shadow:0 0 0 7px #806b5220}.map-pin strong{display:block;font:400 23px var(--serif)}.map-pin small{display:block;margin-top:5px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    footer{background:var(--cream);padding:32px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}.footer-brand{font:600 20px var(--display);letter-spacing:.18em}.footer-copy,.footer-links{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:var(--ink)}
+    .modal,.lightbox{position:fixed;inset:0;z-index:50;background:rgba(28,23,18,.68);display:none;align-items:center;justify-content:center;padding:20px}.modal.open,.lightbox.open{display:flex}.modal-card{background:var(--paper);width:min(460px,100%);padding:42px;position:relative;text-align:center}.modal-close,.lightbox-close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:25px;cursor:pointer}.modal-card .eyebrow{margin-bottom:18px}.modal-card h2{font:400 38px var(--serif);margin:0 0 12px}.modal-card p{font-size:13px;color:var(--muted);margin:0 0 25px}.lightbox img{max-width:min(1000px,90vw);max-height:85vh;width:auto;height:auto;object-fit:contain}.lightbox-close{color:white;right:28px;top:20px;font-size:34px}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.wrap{width:min(100% - 42px,var(--wrap))}.nav{gap:17px}.nav a{font-size:9px}.hero-grid{min-height:540px}.hero-image{min-height:540px}.hero-copy{padding-top:55px}.service-layout{gap:5%}.service-aside img{height:370px}.team-photo{height:340px}.gallery-grid{grid-template-rows:220px 200px}.section{padding:90px 0}}
+    @media(max-width:700px){html{scroll-padding-top:72px}.wrap{width:calc(100% - 36px)}.site-header{height:70px}.header-inner{grid-template-columns:1fr auto}.brand{font-size:22px}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:24px 25px 30px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.nav.open{display:flex}.nav a{font-size:11px}.header-right{gap:14px}.header-book{font-size:9px}.menu-toggle{display:block}.hero{padding-top:14px}.hero-grid{display:flex;flex-direction:column;min-height:0}.hero-copy{padding:40px 0 30px;min-height:440px}.hero h1{font-size:clamp(65px,17vw,100px);margin:45px 0 20px}.hero-desc{font-size:13px;max-width:300px}.hero-image{min-height:410px;height:105vw;max-height:520px}.image-stamp{bottom:15px;left:15px}.section{padding:76px 0}.section-head{display:block;margin-bottom:32px}.section-head h2{font-size:48px}.section-head p{margin-top:18px}.intro{grid-template-columns:1fr;gap:35px}.intro-aside{display:flex;justify-content:space-between;align-items:start;gap:20px}.intro-aside p{margin:0}.intro-main h2{font-size:39px}.intro-bottom{display:block}.intro-bottom p{margin-bottom:25px}.service-layout{grid-template-columns:1fr;gap:35px}.service-aside{min-height:0}.service-aside img{height:340px;width:82%}.service-aside-note{right:0;bottom:-10px}.service-name{font-size:22px}.service-item{grid-template-columns:28px 1fr auto;gap:9px;padding:18px 0}.service-price{font-size:11px}.service-book{margin-left:2px}.price-grid{grid-template-columns:1fr;gap:40px}.team-grid{grid-template-columns:1fr 1fr;gap:25px 14px}.team-card:nth-child(2){margin-top:35px}.team-card:nth-child(3){grid-column:1/-1;width:75%;margin-left:auto}.team-photo{height:clamp(210px,65vw,330px)}.team-info{display:block}.team-info h3{font-size:21px}.team-no{display:none}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:260px 190px 230px;gap:10px}.gallery-item:nth-child(1){grid-row:span 2}.gallery-item:nth-child(2){margin-top:25px}.gallery-item:nth-child(3){grid-row:span 2}.gallery-item:nth-child(4){margin-bottom:25px}.review-grid{grid-template-columns:1fr;gap:30px}.review-side{border-left:0;border-top:1px solid rgba(238,234,225,.25);padding:22px 0 0}.review-main blockquote{font-size:31px}.booking-layout{grid-template-columns:1fr;gap:40px}.booking-details{margin-top:30px}.booking-form{gap:20px 12px}.field label{font-size:8px}.field input,.field select{font-size:13px}.contact-grid{grid-template-columns:1fr;gap:35px}.map-panel{min-height:300px}.footer-inner{flex-wrap:wrap}.footer-copy{order:3;width:100%}.footer-links{gap:13px}}
+    @media(max-width:390px){.wrap{width:calc(100% - 30px)}.hero h1{font-size:63px}.hero-copy{min-height:410px}.hero-bottom{gap:15px}.btn{padding:0 17px}.booking-form{grid-template-columns:1fr}.field.full,.booking-form .btn,.form-error,.form-note{grid-column:1}.team-grid{gap:22px 10px}.team-photo{height:210px}.team-info h3{font-size:18px}.gallery-grid{grid-template-rows:220px 170px 200px}.modal-card{padding:38px 23px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="FORMA Studio — на главную">FORMA<span>BEAUTY STUDIO</span></a>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#about">О студии</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#gallery">Атмосфера</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-right"><a class="header-book" href="#booking">Записаться <span class="arrow">↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker eyebrow">Beauty is a form of self-care</div>
+          <div>
+            <h1>Красота<br>в своей<br><em>форме.</em></h1>
+            <p class="hero-desc">Пространство, где забота о себе становится естественной частью жизни. Внимание к деталям, спокойная атмосфера и подход, который начинается с вас.</p>
+            <div class="hero-bottom"><a class="btn" href="#booking">Выбрать время <span class="arrow">↗</span></a><span class="hero-note">Культура бережного ухода</span></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1500&q=85" alt="Светлый интерьер современной студии красоты" fetchpriority="high">
+          <span class="hero-index">01 — 04 / FORMA STUDIO</span><span class="image-stamp">A place to feel like yourself</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap intro reveal">
+        <aside class="intro-aside"><div><div class="eyebrow">01 / О студии</div><p>Место, где эстетика встречается с вниманием к человеку.</p></div><span class="eyebrow">EST. CONCEPT 2026</span></aside>
+        <div class="intro-main">
+          <h2>Мы верим, что настоящая красота — не про перемены. Она про <em>гармонию с собой.</em></h2>
+          <div class="intro-bottom"><p>FORMA Studio объединяет профессиональный уход, деликатный сервис и атмосферу, в которой можно замедлиться. Мы внимательно относимся к вашим пожеланиям и подбираем решения под индивидуальные особенности.</p><a class="btn light" href="#services">Открыть услуги <span class="arrow">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">02 / Наш подход</div><h2>Услуги студии</h2></div><p>Продуманный уход от ежедневных ритуалов до особенных beauty-образов.</p></div>
+        <div class="service-layout">
+          <div class="service-aside reveal"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85" alt="Портрет модели с естественным макияжем" loading="lazy"><div class="service-aside-note">«В деталях рождается ощущение себя»</div></div>
+          <div>
+            <div class="service-filters reveal" role="group" aria-label="Фильтр услуг">
+              <button class="filter active" data-filter="all" aria-pressed="true">Все</button><button class="filter" data-filter="hair" aria-pressed="false">Волосы</button><button class="filter" data-filter="nails" aria-pressed="false">Ногти</button><button class="filter" data-filter="cosmo" aria-pressed="false">Косметология</button><button class="filter" data-filter="makeup" aria-pressed="false">Макияж</button>
+            </div>
+            <div class="service-list reveal" id="serviceList">
+              <article class="service-item" data-category="hair" data-service="Стрижка и укладка" data-price="от 8 000 ₸"><span class="service-num">01</span><div><div class="service-name">Стрижка и укладка</div><div class="service-meta">ВОЛОСЫ · 60–90 МИН</div></div><span class="service-price">от 8 000 ₸ <button class="service-book" aria-label="Записаться на стрижку и укладку">↗</button></span></article>
+              <article class="service-item" data-category="hair" data-service="Окрашивание" data-price="от 18 000 ₸"><span class="service-num">02</span><div><div class="service-name">Окрашивание</div><div class="service-meta">ВОЛОСЫ · ОТ 120 МИН</div></div><span class="service-price">от 18 000 ₸ <button class="service-book" aria-label="Записаться на окрашивание">↗</button></span></article>
+              <article class="service-item" data-category="nails" data-service="Маникюр" data-price="от 6 000 ₸"><span class="service-num">03</span><div><div class="service-name">Маникюр</div><div class="service-meta">НОГТИ · 60–90 МИН</div></div><span class="service-price">от 6 000 ₸ <button class="service-book" aria-label="Записаться на маникюр">↗</button></span></article>
+              <article class="service-item" data-category="nails" data-service="Педикюр" data-price="от 8 000 ₸"><span class="service-num">04</span><div><div class="service-name">Педикюр</div><div class="service-meta">НОГТИ · 90 МИН</div></div><span class="service-price">от 8 000 ₸ <button class="service-book" aria-label="Записаться на педикюр">↗</button></span></article>
+              <article class="service-item" data-category="cosmo" data-service="Уход за лицом" data-price="от 12 000 ₸"><span class="service-num">05</span><div><div class="service-name">Уход за лицом</div><div class="service-meta">КОСМЕТОЛОГИЯ · 60 МИН</div></div><span class="service-price">от 12 000 ₸ <button class="service-book" aria-label="Записаться на уход за лицом">↗</button></span></article>
+              <article class="service-item" data-category="makeup" data-service="Дневной / вечерний макияж" data-price="от 10 000 ₸"><span class="service-num">06</span><div><div class="service-name">Дневной / вечерний макияж</div><div class="service-meta">МАКИЯЖ · 60 МИН</div></div><span class="service-price">от 10 000 ₸ <button class="service-book" aria-label="Записаться на макияж">↗</button></span></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">03 / Прозрачность</div><h2>Ориентир по ценам</h2></div><p>Стоимость зависит от длины волос, выбранных материалов и объёма работы. Точную цену специалист подтвердит до начала процедуры.</p></div>
+        <div class="price-grid reveal">
+          <div class="price-column"><h3>Уход и стиль</h3><div class="price-row"><span>Стрижка женская</span><span>от 8 000 ₸</span></div><div class="price-row"><span>Укладка</span><span>от 5 000 ₸</span></div><div class="price-row"><span>Окрашивание</span><span>от 18 000 ₸</span></div><div class="price-row"><span>Маникюр с покрытием</span><span>от 8 000 ₸</span></div></div>
+          <div class="price-column"><h3>Ритуалы красоты</h3><div class="price-row"><span>Педикюр</span><span>от 8 000 ₸</span></div><div class="price-row"><span>Уходовая процедура для лица</span><span>от 12 000 ₸</span></div><div class="price-row"><span>Дневной макияж</span><span>от 10 000 ₸</span></div><div class="price-row"><span>Вечерний макияж</span><span>от 14 000 ₸</span></div></div>
+        </div>
+        <p class="price-foot">Цены указаны как демонстрационный пример для концепции сайта и не являются действующим прайс-листом салона.</p>
+      </div>
+    </section>
+
+    <section class="section team" id="team">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">04 / Люди FORMA</div><h2>Ваши специалисты</h2></div><p>Профессионализм начинается с умения услышать. Познакомьтесь с командой концептуальной студии.</p></div>
+        <div class="team-grid">
+          <article class="team-card reveal"><div class="team-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=850&q=85" alt="Портрет специалиста по волосам" loading="lazy"></div><div class="team-info"><div><h3>Алина</h3><p>Hair stylist</p></div><span class="team-no">01 / HAIR</span></div></article>
+          <article class="team-card reveal"><div class="team-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=850&q=85" alt="Портрет специалиста студии" loading="lazy"></div><div class="team-info"><div><h3>Мадина</h3><p>Nail artist</p></div><span class="team-no">02 / NAILS</span></div></article>
+          <article class="team-card reveal"><div class="team-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=850&q=85" alt="Портрет beauty-специалиста" loading="lazy"></div><div class="team-info"><div><h3>София</h3><p>Makeup artist</p></div><span class="team-no">03 / MAKEUP</span></div></article>
+        </div>
+        <p class="price-foot">Имена и образы специалистов представлены как концептуальные демонстрационные материалы.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">05 / Визуальный дневник</div><h2>Атмосфера FORMA</h2></div><p>Небольшие детали, фактуры и настроение пространства. Нажмите на фотографию, чтобы рассмотреть её.</p></div>
+        <div class="gallery-grid reveal">
+          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть фотографию интерьера"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=80" alt="Интерьер салона красоты" loading="lazy"><span class="gallery-label">The space</span></button>
+          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть фотографию ухода"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Процесс создания beauty-образа" loading="lazy"><span class="gallery-label">The ritual</span></button>
+          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть портрет"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80" alt="Естественный beauty-образ" loading="lazy"><span class="gallery-label">The beauty</span></button>
+          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть фотографию косметики"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Детали косметических средств" loading="lazy"><span class="gallery-label">The details</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">06 / Впечатления</div><h2>Тёплые слова</h2></div><p>Доверие складывается из маленьких моментов — от первого приветствия до результата.</p></div>
+        <div class="review-grid reveal"><div class="review-main"><div class="quote-mark">“</div><blockquote>Мне нравится, когда мастер не просто слышит пожелание, а помогает найти то, что действительно подходит.</blockquote><div class="review-author"><span>Концептуальный отзыв</span><span>01 / 01</span></div></div><aside class="review-side"><p>«Спокойная атмосфера, внимание к деталям и ощущение, что время наконец принадлежит тебе».</p><div class="review-disclaimer">Отзывы представлены как демонстрационный текст, не являются реальными отзывами клиентов.</div></aside></div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="wrap booking-layout">
+        <div class="booking-copy reveal"><div class="eyebrow">07 / Время для себя</div><h2>Начнём<br>с заботы.</h2><p>Оставьте заявку — администратор свяжется с вами, чтобы подтвердить удобное время и детали процедуры.</p><div class="booking-details">Заявка демонстрационная. Форма не отправляет персональные данные на сервер.</div></div>
+        <form class="booking-form reveal" id="bookingForm" novalidate>
+          <div class="field"><label for="clientName">Ваше имя *</label><input id="clientName" name="name" autocomplete="name" placeholder="Как к вам обращаться?" required minlength="2"></div>
+          <div class="field"><label for="clientPhone">Номер телефона *</label><input id="clientPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+          <div class="field"><label for="serviceSelect">Услуга *</label><select id="serviceSelect" name="service" required><option value="">Выберите услугу</option><option>Стрижка и укладка</option><option>Окрашивание</option><option>Маникюр</option><option>Педикюр</option><option>Уход за лицом</option><option>Дневной / вечерний макияж</option></select></div>
+          <div class="field"><label for="specialistSelect">Специалист</label><select id="specialistSelect" name="specialist"><option value="Любой специалист">Любой специалист</option><option>Алина — Hair stylist</option><option>Мадина — Nail artist</option><option>София — Makeup artist</option></select></div>
+          <div class="field"><label for="bookingDate">Дата *</label><input id="bookingDate" name="date" type="date" required></div>
+          <div class="field"><label for="bookingTime">Время *</label><select id="bookingTime" name="time" required><option value="">Выберите время</option><option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option><option>19:00</option></select></div>
+          <p class="form-note">* Обязательные поля. Выбор времени не означает подтверждённую запись.</p>
+          <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+          <button class="btn" type="submit">Отправить заявку <span class="arrow">↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal"><div class="eyebrow">08 / Будем на связи</div><h2>До встречи<br>в FORMA.</h2><div class="contact-line"><span>Локация</span><span>Кокшетау · условный адрес</span></div><div class="contact-line"><span>График</span><span>Ежедневно · 10:00–20:00</span></div><div class="contact-line"><span>Телефон</span><span>+7 (000) 000-00-00</span></div><p class="price-foot">Контактные данные и расположение указаны условно для демонстрации макета.</p></div>
+        <div class="map-panel reveal" role="img" aria-label="Стилизованная схема условного расположения FORMA Studio в Кокшетау"><div class="map-lines"></div><div class="map-pin"><div class="pin-dot"></div><strong>FORMA Studio</strong><small>Кокшетау · условная локация</small></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top">FORMA</a><span class="footer-copy">© 2026 FORMA Studio · Концепция сайта</span><div class="footer-links"><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></div></div></footer>
+
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button><div class="eyebrow">FORMA STUDIO / ЗАЯВКА</div><h2 id="modalTitle">Спасибо за выбор.</h2><p id="modalMessage">Ваша заявка подготовлена.</p><button class="btn" id="modalOk">Понятно</button></div>
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии"><button class="lightbox-close" id="lightboxClose" aria-label="Закрыть фотографию">×</button><img id="lightboxImage" src="" alt="Увеличенная фотография галереи"></div>
+
+  <script>
+    (() => {
+      const nav = document.getElementById('mainNav');
+      const menuToggle = document.getElementById('menuToggle');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+      }));
+
+      const filterButtons = document.querySelectorAll('.filter');
+      const serviceItems = document.querySelectorAll('.service-item');
+      filterButtons.forEach(button => button.addEventListener('click', () => {
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        serviceItems.forEach(item => {
+          item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
+        });
+      }));
+
+      const serviceSelect = document.getElementById('serviceSelect');
+      document.querySelectorAll('.service-book').forEach(button => {
+        button.addEventListener('click', () => {
+          const item = button.closest('.service-item');
+          serviceSelect.value = item.dataset.service;
+          document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+          setTimeout(() => serviceSelect.focus({preventScroll:true}), 450);
+        });
+      });
+
+      const dateInput = document.getElementById('bookingDate');
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      dateInput.min = localToday;
+
+      const phoneInput = document.getElementById('clientPhone');
+      phoneInput.addEventListener('input', () => {
+        let digits = phoneInput.value.replace(/\D/g, '');
+        if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+        if (digits.startsWith('7')) digits = digits.slice(1);
+        digits = digits.slice(0,10);
+        let formatted = '+7';
+        if (digits.length) formatted += ' (' + digits.slice(0,3);
+        if (digits.length >= 3) formatted += ')';
+        if (digits.length > 3) formatted += ' ' + digits.slice(3,6);
+        if (digits.length > 6) formatted += '-' + digits.slice(6,8);
+        if (digits.length > 8) formatted += '-' + digits.slice(8,10);
+        phoneInput.value = formatted;
+      });
+
+      const modal = document.getElementById('confirmModal');
+      const modalMessage = document.getElementById('modalMessage');
+      const closeModal = () => { modal.classList.remove('open'); document.body.classList.remove('locked'); };
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      document.getElementById('modalOk').addEventListener('click', closeModal);
+      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+
+      document.getElementById('bookingForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const name = document.getElementById('clientName').value.trim();
+        const phone = phoneInput.value.replace(/\D/g, '');
+        const service = serviceSelect.value;
+        const specialist = document.getElementById('specialistSelect').value;
+        const date = dateInput.value;
+        const time = document.getElementById('bookingTime').value;
+        const error = document.getElementById('formError');
+        error.textContent = '';
+        if (name.length < 2) { error.textContent = 'Укажите имя (не менее двух символов).'; document.getElementById('clientName').focus(); return; }
+        if (phone.length !== 11 || !phone.startsWith('7')) { error.textContent = 'Проверьте номер телефона: нужен номер Казахстана в формате +7.'; phoneInput.focus(); return; }
+        if (!service || !date || !time) { error.textContent = 'Выберите услугу, дату и время.'; return; }
+        if (date < localToday) { error.textContent = 'Выберите сегодняшнюю или будущую дату.'; dateInput.focus(); return; }
+        const readableDate = new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+        modalMessage.textContent = `${name}, ваша демонстрационная заявка: ${service}, ${readableDate} в ${time}. Специалист: ${specialist}. Данные не отправлены — это макет формы.`;
+        modal.classList.add('open');
+        document.body.classList.add('locked');
+        form.reset();
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const closeLightbox = () => { lightbox.classList.remove('open'); document.body.classList.remove('locked'); lightboxImage.src = ''; };
+      document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', () => {
+        lightboxImage.src = item.dataset.full;
+        lightboxImage.alt = item.querySelector('img').alt;
+        lightbox.classList.add('open');
+        document.body.classList.add('locked');
+      }));
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { closeModal(); closeLightbox(); }
+      });
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {threshold:0.12});
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+      }
+
+      // Fallback: если внешнее изображение недоступно, показываем нейтральный фон без битой иконки.
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          img.parentElement.style.background = 'linear-gradient(135deg,#d8cdbd,#b8a994)';
+        }, {once:true});
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barilotto — ресторан европейской кухни</title>
+<meta name="description" content="Barilotto — концепт премиального ресторана европейской кухни. Меню, галерея, бронирование столика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --bg:#0B100E;
+  --bg-2:#101713;
+  --panel:#141E19;
+  --panel-2:#18241E;
+  --bronze:#B08D57;
+  --gold:#D9B87C;
+  --gold-soft:rgba(217,184,124,.14);
+  --cream:#EFE6D6;
+  --cream-dim:#CFC4AF;
+  --muted:#8FA097;
+  --line:rgba(176,141,87,.26);
+  --line-soft:rgba(176,141,87,.14);
+  --danger:#C9705A;
+  --font-display:'Cormorant Garamond', Georgia, serif;
+  --font-body:'Manrope', system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --header-h:84px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--bronze);color:#0B100E}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--header-h) - 12px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* зернистая плёнка поверх всего сайта */
+.grain{
+  position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ============================= LAYOUT HELPERS ============================= */
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.section{padding:clamp(72px,9vw,140px) 0;position:relative}
+.section-label{
+  display:flex;align-items:center;gap:16px;
+  font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--bronze);
+  font-weight:600;margin-bottom:22px;
+}
+.section-label::after{content:'';height:1px;width:64px;background:var(--line)}
+.section-title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(36px,5.2vw,68px);line-height:1.05;color:var(--cream);
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-sub{color:var(--muted);max-width:520px;margin-top:20px;font-size:15px}
+
+/* ============================= REVEAL ============================= */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.12s}
+.reveal[data-delay="2"]{transition-delay:.24s}
+.reveal[data-delay="3"]{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============================= BUTTONS ============================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 34px;border:1px solid transparent;border-radius:2px;
+  font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--bronze);color:#12100B}
+.btn-gold:hover{background:var(--gold);box-shadow:0 14px 34px rgba(176,141,87,.28);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-outline{border-color:var(--bronze);color:var(--gold);background:transparent;padding:13px 26px}
+.btn-outline:hover{background:var(--bronze);color:#12100B}
+
+/* ============================= HEADER ============================= */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:900;
+  transition:background .45s var(--ease),box-shadow .45s var(--ease),height .45s var(--ease);
+  height:var(--header-h);display:flex;align-items:center;
+}
+.site-header.scrolled{
+  background:rgba(11,16,14,.92);backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line-soft);height:68px;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1360px,100% - 48px);margin-inline:auto}
+.logo{font-family:var(--font-display);font-size:30px;letter-spacing:.12em;color:var(--cream);line-height:1}
+.logo span{color:var(--bronze);font-style:italic}
+.nav{display:flex;gap:34px}
+.nav a{
+  position:relative;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cream-dim);padding:6px 0;transition:color .3s;
+}
+.nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+.nav a:hover{color:var(--gold)}
+.nav a:hover::after{width:100%}
+
+/* бургер */
+.burger{
+  display:none;flex-direction:column;justify-content:center;gap:6px;
+  width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:2px;
+}
+.burger span{display:block;height:1.5px;width:20px;margin-inline:auto;background:var(--cream);transition:transform .35s var(--ease),opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* мобильное меню */
+.mobile-nav{
+  position:fixed;inset:0;z-index:850;background:rgba(11,16,14,.97);backdrop-filter:blur(16px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+}
+.mobile-nav.open{opacity:1;visibility:visible}
+.mobile-nav a{
+  font-family:var(--font-display);font-size:clamp(30px,8vw,44px);color:var(--cream);
+  padding:8px 0;opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s;
+}
+.mobile-nav.open a{opacity:1;transform:none}
+.mobile-nav a:hover{color:var(--gold)}
+.mobile-nav .btn{margin-top:26px}
+
+/* ============================= HERO ============================= */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center 40%;
+  transform:scale(1.06);animation:heroZoom 14s var(--ease) forwards;
+}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(8,12,10,.94) 0%,rgba(8,12,10,.72) 42%,rgba(8,12,10,.28) 75%,rgba(8,12,10,.45) 100%),
+             linear-gradient(0deg,rgba(11,16,14,1) 0%,rgba(11,16,14,0) 26%);
+}
+.hero-inner{position:relative;z-index:2;padding-top:var(--header-h)}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;
+}
+.hero-eyebrow::before{content:'';width:52px;height:1px;background:var(--bronze)}
+.hero-title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(48px,8.4vw,116px);line-height:.98;margin:26px 0 8px;
+}
+.hero-title em{font-style:italic;color:var(--gold);display:block}
+.hero-text{color:var(--cream-dim);max-width:460px;margin-top:18px;font-size:16px}
+.hero-actions{display:flex;gap:18px;margin-top:40px;flex-wrap:wrap}
+.hero-side{
+  position:absolute;right:34px;bottom:44px;z-index:3;
+  writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(239,230,214,.55);
+}
+.scroll-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted);
+}
+.scroll-hint::after{
+  content:'';width:1px;height:52px;background:linear-gradient(var(--gold),transparent);
+  animation:drip 2.2s var(--ease) infinite;
+}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============================= STORY ============================= */
+.story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,96px);align-items:center}
+.story-copy .lead{
+  font-family:var(--font-display);font-size:clamp(21px,2.4vw,28px);font-style:italic;
+  color:var(--cream-dim);line-height:1.4;margin-top:26px;
+}
+.story-copy p{color:var(--muted);margin-top:18px;max-width:520px}
+.story-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;border-top:1px solid var(--line-soft);padding-top:30px}
+.story-facts strong{font-family:var(--font-display);font-size:40px;font-weight:500;color:var(--gold);display:block;line-height:1}
+.story-facts span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-top:8px}
+.story-media{position:relative}
+.story-media .frame{position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--line);pointer-events:none}
+.story-media img{width:100%;height:520px;object-fit:cover;filter:saturate(.92)}
+.story-media .small{
+  position:absolute;left:-56px;bottom:-44px;width:46%;height:300px;object-fit:cover;
+  border:10px solid var(--bg);box-shadow:0 30px 60px rgba(0,0,0,.45);
+}
+.story-media .badge{
+  position:absolute;right:-18px;top:-18px;width:118px;height:118px;border-radius:50%;
+  border:1px solid var(--line);background:var(--bg-2);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:2px;
+  font-family:var(--font-display);color:var(--gold);transform:rotate(10deg);
+}
+.story-media .badge b{font-size:34px;font-weight:500;line-height:1}
+.story-media .badge i{font-style:italic;font-size:13px;color:var(--muted)}
+
+/* ============================= DISHES ============================= */
+.dishes{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+.dishes-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.dish-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:26px}
+.dish-card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line-soft);transition:border-color .4s}
+.dish-card:hover{border-color:var(--line)}
+.dish-card:nth-child(1){grid-column:span 7}
+.dish-card:nth-child(2){grid-column:span 5}
+.dish-card:nth-child(3){grid-column:span 4}
+.dish-card:nth-child(4){grid-column:span 4}
+.dish-card:nth-child(5){grid-column:span 4}
+.dish-media{position:relative;overflow:hidden}
+.dish-card:nth-child(1) .dish-media{aspect-ratio:16/10}
+.dish-card:not(:nth-child(1)) .dish-media{aspect-ratio:4/3.1}
+.dish-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s;filter:saturate(.92)}
+.dish-card:hover .dish-media img{transform:scale(1.06);filter:saturate(1.05)}
+.dish-price{
+  position:absolute;right:16px;bottom:16px;
+  background:rgba(11,16,14,.86);backdrop-filter:blur(6px);border:1px solid var(--line);
+  color:var(--gold);font-family:var(--font-display);font-size:22px;padding:6px 18px;
+}
+.dish-body{padding:22px 24px 26px}
+.dish-body h3{font-family:var(--font-display);font-weight:500;font-size:25px;color:var(--cream)}
+.dish-body p{color:var(--muted);font-size:14px;margin-top:8px}
+.dish-tag{
+  position:absolute;left:16px;top:16px;z-index:2;
+  font-size:10px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;
+  color:#12100B;background:var(--gold);padding:6px 12px;
+}
+
+/* ============================= MENU ============================= */
+.menu-layout{display:grid;grid-template-columns:300px 1fr;gap:clamp(40px,5vw,80px);align-items:start}
+.menu-side{position:sticky;top:calc(var(--header-h) + 20px)}
+.menu-side p{color:var(--muted);font-size:14px;margin-top:18px;max-width:260px}
+.menu-tabs{display:flex;flex-direction:column;gap:2px;margin-top:34px}
+.tab{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 18px;background:transparent;border:none;border-left:2px solid transparent;
+  color:var(--cream-dim);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  transition:color .3s,border-color .3s,background .3s;text-align:left;
+}
+.tab small{font-family:var(--font-display);font-size:16px;color:var(--muted);letter-spacing:0;font-weight:400}
+.tab:hover{color:var(--gold)}
+.tab.active{color:var(--gold);border-left-color:var(--bronze);background:var(--gold-soft)}
+.menu-list{display:flex;flex-direction:column}
+.menu-item{
+  display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:baseline;
+  padding:22px 0;border-bottom:1px solid var(--line-soft);
+  animation:itemIn .55s var(--ease) both;
+}
+@keyframes itemIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.menu-item-name{font-family:var(--font-display);font-size:24px;font-weight:500;color:var(--cream);display:flex;align-items:baseline;gap:14px}
+.menu-item-name .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-5px)}
+.menu-item-price{font-family:var(--font-display);font-size:22px;color:var(--gold);white-space:nowrap}
+.menu-item-desc{grid-column:1/-1;color:var(--muted);font-size:14px;max-width:520px}
+.menu-item .mark{
+  font-family:var(--font-body);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+  color:var(--bronze);border:1px solid var(--line);padding:3px 10px;white-space:nowrap;transform:translateY(-4px);
+}
+
+/* ============================= GALLERY ============================= */
+.gallery{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+.gallery-grid{columns:3;column-gap:22px;margin-top:56px}
+.gallery-item{
+  position:relative;break-inside:avoid;margin-bottom:22px;overflow:hidden;cursor:zoom-in;
+  border:1px solid var(--line-soft);display:block;width:100%;padding:0;background:var(--panel);text-align:left;
+}
+.gallery-item img{width:100%;transition:transform 1s var(--ease),filter .5s;filter:saturate(.9)}
+.gallery-item:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.gallery-item::after{
+  content:attr(data-caption);position:absolute;inset:auto 0 0 0;padding:44px 18px 14px;
+  background:linear-gradient(transparent,rgba(8,12,10,.85));
+  color:var(--cream);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease);
+}
+.gallery-item:hover::after{opacity:1;transform:none}
+
+/* лайтбокс */
+.lightbox{
+  position:fixed;inset:0;z-index:1100;background:rgba(6,9,8,.94);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:5vmin;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox figure{max-width:min(1100px,92vw);text-align:center}
+.lightbox img{max-height:78vh;max-width:100%;border:1px solid var(--line);margin-inline:auto}
+.lightbox figcaption{margin-top:16px;color:var(--cream-dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:56px;height:56px;border:1px solid var(--line);background:rgba(11,16,14,.6);color:var(--gold);
+  font-size:22px;transition:background .3s,border-color .3s;border-radius:2px;
+}
+.lb-btn:hover{background:var(--bronze);border-color:var(--bronze);color:#12100B}
+.lb-prev{left:3vmin}.lb-next{right:3vmin}
+.lb-close{position:absolute;top:26px;right:26px;width:52px;height:52px;transform:none;font-size:18px}
+
+/* ============================= CHEF ============================= */
+.chef-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,6vw,100px);align-items:center}
+.chef-photo{position:relative}
+.chef-photo::before{content:'';position:absolute;inset:-22px 22px 22px -22px;border:1px solid var(--line)}
+.chef-photo img{position:relative;width:100%;height:600px;object-fit:cover;filter:saturate(.9)}
+.chef-quote{
+  position:absolute;right:-30px;bottom:44px;width:min(340px,80%);
+  background:var(--panel);border:1px solid var(--line);padding:26px 28px;
+}
+.chef-quote p{font-family:var(--font-display);font-style:italic;font-size:20px;line-height:1.45;color:var(--cream-dim)}
+.chef-quote footer{margin-top:14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.chef-copy p{color:var(--muted);margin-top:20px;max-width:520px}
+.chef-copy .sign{
+  font-family:var(--font-display);font-style:italic;font-size:34px;color:var(--gold);margin-top:36px;
+  border-top:1px solid var(--line-soft);padding-top:26px;
+}
+
+/* ============================= RESERVE ============================= */
+.reserve{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+.reserve-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.reserve-media{position:relative;overflow:hidden;height:640px}
+.reserve-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.reserve-media::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,16,14,.55),transparent 55%)}
+.reserve-media .rm-note{
+  position:absolute;left:26px;bottom:24px;z-index:2;
+  font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--cream);max-width:280px;line-height:1.35;
+}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:2px;
+  color:var(--cream);padding:15px 16px;font-family:var(--font-body);font-size:15px;
+  transition:border-color .3s,box-shadow .3s;width:100%;
+  color-scheme:dark;
+}
+.field textarea{resize:vertical;min-height:96px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(143,160,151,.5)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(176,141,87,.15)}
+.field .err{display:none;color:var(--danger);font-size:12px}
+.field.invalid input,.field.invalid select{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.form-note{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.form .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
+
+/* ============================= CONTACTS ============================= */
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:56px}
+.contact-card{background:var(--panel);padding:40px 36px}
+.contact-card h3{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze);font-weight:700;margin-bottom:22px}
+.contact-card p{color:var(--cream-dim);font-size:16px;line-height:1.8}
+.contact-card a{color:var(--gold);border-bottom:1px solid transparent;transition:border-color .3s}
+.contact-card a:hover{border-color:var(--gold)}
+.hours{width:100%;border-collapse:collapse;font-size:14px}
+.hours td{padding:7px 0;color:var(--cream-dim);border-bottom:1px solid var(--line-soft)}
+.hours td:last-child{text-align:right;color:var(--gold);font-family:var(--font-display);font-size:16px}
+.concept-note{margin-top:18px;font-size:12px;color:var(--muted)}
+
+/* ============================= FOOTER ============================= */
+.site-footer{border-top:1px solid var(--line-soft);padding:60px 0 34px;background:var(--bg)}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.footer-nav{display:flex;gap:26px;flex-wrap:wrap}
+.footer-nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.footer-nav a:hover{color:var(--gold)}
+.socials{display:flex;gap:12px}
+.socials a{
+  width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--cream-dim);
+  transition:background .3s,border-color .3s,color .3s,transform .3s;
+}
+.socials a:hover{background:var(--bronze);border-color:var(--bronze);color:#12100B;transform:translateY(-3px)}
+.socials svg{width:17px;height:17px;fill:currentColor}
+.footer-bottom{
+  margin-top:44px;padding-top:26px;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);
+}
+
+/* ============================= MODAL / TOAST ============================= */
+.modal{
+  position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(6,9,8,.8);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-card{
+  width:min(560px,100%);background:var(--panel-2);border:1px solid var(--line);padding:44px;
+  max-height:calc(100vh - 40px);overflow:auto;position:relative;
+  transform:translateY(26px);transition:transform .45s var(--ease);
+}
+.modal.open .modal-card{transform:none}
+.modal-card h3{font-family:var(--font-display);font-weight:500;font-size:34px;color:var(--cream)}
+.modal-card > p{color:var(--muted);font-size:14px;margin-top:10px}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:44px;height:44px;border:1px solid var(--line);
+  background:transparent;color:var(--cream);font-size:16px;border-radius:2px;transition:background .3s,color .3s;
+}
+.modal-close:hover{background:var(--bronze);color:#12100B}
+.modal .form{grid-template-columns:1fr 1fr;margin-top:28px}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,24px);z-index:1300;
+  background:var(--panel-2);border:1px solid var(--bronze);padding:18px 28px;
+  display:flex;align-items:center;gap:14px;max-width:min(480px,calc(100vw - 40px));
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast-icon{
+  width:34px;height:34px;flex:none;border-radius:50%;background:var(--bronze);color:#12100B;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+}
+.toast p{font-size:14px;color:var(--cream)}
+.toast p small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width:1180px){
+  .story-media .small{left:-20px;bottom:-32px}
+  .chef-photo img{height:520px}
+}
+@media (max-width:1024px){
+  :root{--header-h:72px}
+  .nav,.nav-cta{display:none}
+  .burger{display:flex}
+  .story-grid,.chef-grid,.reserve-grid{grid-template-columns:1fr}
+  .story-media{max-width:640px;margin-inline:auto}
+  .story-media .small{left:auto;right:8px;bottom:-36px;width:44%;height:240px}
+  .menu-layout{grid-template-columns:1fr}
+  .menu-side{position:static}
+  .menu-tabs{flex-direction:row;flex-wrap:wrap}
+  .tab{border-left:none;border-bottom:2px solid transparent;padding:12px 14px}
+  .tab.active{border-bottom-color:var(--bronze)}
+  .gallery-grid{columns:2}
+  .dish-card:nth-child(1){grid-column:span 12}
+  .dish-card:nth-child(2){grid-column:span 6}
+  .dish-card:nth-child(3){grid-column:span 6}
+  .dish-card:nth-child(4){grid-column:span 6}
+  .dish-card:nth-child(5){grid-column:span 6}
+  .contacts-grid{grid-template-columns:1fr}
+  .chef-photo img{height:480px}
+  .chef-quote{right:0;bottom:20px}
+  .reserve-media{height:420px}
+  .hero-side{display:none}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 36px)}
+  .hero-title{font-size:clamp(42px,12.5vw,60px)}
+  .hero-actions .btn{width:100%}
+  .dish-grid{gap:18px}
+  .dish-card:nth-child(n){grid-column:span 12}
+  .dish-card:not(:nth-child(1)) .dish-media{aspect-ratio:4/2.9}
+  .gallery-grid{columns:1}
+  .form{grid-template-columns:1fr}
+  .modal-card{padding:32px 24px}
+  .story-facts{grid-template-columns:1fr 1fr}
+  .story-media .small{display:none}
+  .story-media .badge{width:96px;height:96px;right:8px;top:-14px}
+  .story-media .badge b{font-size:26px}
+  .story-media img{height:400px}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .lb-btn{width:46px;height:46px}
+  .menu-item-name{font-size:20px;gap:10px}
+  .menu-item .mark{display:none}
+  .footer-top{flex-direction:column;align-items:flex-start}
+  .hero-inner .hero-actions .btn{padding:16px 20px}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================= HEADER ============================= -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a class="logo" href="#hero" aria-label="Barilotto — на главную">Baril<span>otto</span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#story">История</a>
+      <a href="#dishes">Блюда</a>
+      <a href="#menu">Меню</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#chef">Шеф</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn btn-outline nav-cta" data-modal-open type="button">Забронировать</button>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- мобильное меню -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <a href="#story">История</a>
+  <a href="#dishes">Блюда</a>
+  <a href="#menu">Меню</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#chef">Шеф-повар</a>
+  <a href="#contacts">Контакты</a>
+  <button class="btn btn-gold" data-modal-open type="button">Забронировать столик</button>
+</div>
+
+<main>
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="hero">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=2000&q=70')"></div>
+  <div class="hero-inner wrap">
+    <p class="hero-eyebrow reveal">Ресторан европейской кухни · Концепт</p>
+    <h1 class="hero-title reveal" data-delay="1">Barilotto <em>там, где вкус —</em> <em>главная драма вечера</em></h1>
+    <p class="hero-text reveal" data-delay="2">Камерный зал, открытая кухня и меню, собранное вокруг сезонных продуктов и честной техники. Каждое блюдо подаётся как маленький спектакль.</p>
+    <div class="hero-actions reveal" data-delay="3">
+      <button class="btn btn-gold" data-modal-open type="button">Забронировать столик</button>
+      <a class="btn btn-ghost" href="#menu">Смотреть меню</a>
+    </div>
+  </div>
+  <div class="hero-side" aria-hidden="true">EST. 2019 · EUROPEAN KITCHEN · WINE &amp; FIRE</div>
+  <a class="scroll-hint" href="#story">Листайте вниз</a>
+</section>
+
+<!-- ============================= STORY ============================= -->
+<section class="section" id="story">
+  <div class="wrap story-grid">
+    <div class="story-copy">
+      <p class="section-label reveal">01 — История</p>
+      <h2 class="section-title reveal" data-delay="1">Место, где время <em>подаётся медленно</em></h2>
+      <p class="lead reveal" data-delay="2">Barilotto родился из простой идеи: еда достойна того же внимания, что и хороший разговор.</p>
+      <p class="reveal" data-delay="2">Мы начинали как маленький ужин-клуб для друзей гастрономов, а выросли в ресторан, где камерный зал на сорок мест, открытый огонь на кухне и винная карта, собранная вручную. Здесь не спешат — ни повара, ни гости.</p>
+      <div class="story-facts reveal" data-delay="3">
+        <div><strong>40</strong><span>мест в зале</span></div>
+        <div><strong>18</strong><span>позиций вина по бокалам</span></div>
+        <div><strong>7</strong><span>сезонных смен меню в год</span></div>
+      </div>
+    </div>
+    <div class="story-media reveal" data-delay="1">
+      <div class="frame" aria-hidden="true"></div>
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70" alt="Интерьер ресторана Barilotto: тёплый свет, дерево и мягкие кресла" loading="lazy">
+      <img class="small" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=70" alt="Накрытый стол при свечах в вечернем зале" loading="lazy">
+      <div class="badge" aria-hidden="true"><b>’19</b><i>основание</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DISHES ============================= -->
+<section class="section dishes" id="dishes">
+  <div class="wrap">
+    <div class="dishes-head">
+      <div>
+        <p class="section-label reveal">02 — Сигнатуры</p>
+        <h2 class="section-title reveal" data-delay="1">Блюда, ради которых <em>возвращаются</em></h2>
+      </div>
+      <a class="btn btn-ghost reveal" data-delay="2" href="#menu">Полное меню</a>
+    </div>
+    <div class="dish-grid">
+      <article class="dish-card reveal">
+        <span class="dish-tag">Хит зала</span>
+        <div class="dish-media">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=70" alt="Стейк рибай с гарниром на тёмной тарелке" loading="lazy">
+          <span class="dish-price">14 450 ₸</span>
+        </div>
+        <div class="dish-body">
+          <h3>Стейк рибай на гриле</h3>
+          <p>Картофельное пюре с трюфельным маслом и соус перигор. Готовим на открытом огне, прожарку уточняйте официанту.</p>
+        </div>
+      </article>
+      <article class="dish-card reveal" data-delay="1">
+        <div class="dish-media">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=70" alt="Филе сёмги с зеленью и лимоном" loading="lazy">
+          <span class="dish-price">10 700 ₸</span>
+        </div>
+        <div class="dish-body">
+          <h3>Сёмга на гриле</h3>
+          <p>Крем из цветной капусты, молодая спаржа и масло с лимоном конфи.</p>
+        </div>
+      </article>
+      <article class="dish-card reveal" data-delay="1">
+        <div class="dish-media">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=70" alt="Салат с мягким сыром и свежими овощами" loading="lazy">
+          <span class="dish-price">5 900 ₸</span>
+        </div>
+        <div class="dish-body">
+          <h3>Буррата с печёным перцем</h3>
+          <p>Базилик, кедровые орехи и бальзамик шестилетней выдержки.</p>
+        </div>
+      </article>
+      <article class="dish-card reveal" data-delay="2">
+        <div class="dish-media">
+          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=70" alt="Паппарделле с грибами и пармезаном" loading="lazy">
+          <span class="dish-price">7 900 ₸</span>
+        </div>
+        <div class="dish-body">
+          <h3>Паппарделле с грибами</h3>
+          <p>Белые грибы, пармезан и трюфельное масло собственного отжима.</p>
+        </div>
+      </article>
+      <article class="dish-card reveal" data-delay="2">
+        <div class="dish-media">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=70" alt="Шоколадный десерт с ягодами и кремом" loading="lazy">
+          <span class="dish-price">3 900 ₸</span>
+        </div>
+        <div class="dish-body">
+          <h3>Шоколадный фондан</h3>
+          <p>Тёмный шоколад 70%, жидкое сердце и ванильное мороженое.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= MENU ============================= -->
+<section class="section" id="menu">
+  <div class="wrap menu-layout">
+    <aside class="menu-side">
+      <p class="section-label reveal">03 — Меню</p>
+      <h2 class="section-title reveal" data-delay="1">Меню <em>сезона</em></h2>
+      <p class="reveal" data-delay="2">Кухня обновляется семь раз в год — вслед за рынком. Цены указаны в рублях, порции рассчитаны на одного гостя.</p>
+      <div class="menu-tabs reveal" data-delay="3" role="tablist" aria-label="Категории меню" id="menuTabs">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-cat="starters">Закуски <small>01</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="mains">Основные блюда <small>02</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="desserts">Десерты <small>03</small></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-cat="drinks">Напитки <small>04</small></button>
+      </div>
+    </aside>
+    <div class="menu-list reveal" id="menuList" data-delay="2" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============================= GALLERY ============================= -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <p class="section-label reveal">04 — Атмосфера</p>
+    <h2 class="section-title reveal" data-delay="1">Галерея <em>вечера</em></h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= CHEF ============================= -->
+<section class="section" id="chef">
+  <div class="wrap chef-grid">
+    <div class="chef-photo reveal">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=70" alt="Шеф-повар Barilotto за работой на кухне" loading="lazy">
+      <blockquote class="chef-quote">
+        <p>«Хорошее блюдо начинается не с рецепта, а с вопроса: а что сейчас лучше всего на рынке?»</p>
+        <footer>Марко Беллини · шеф-повар</footer>
+      </blockquote>
+    </div>
+    <div class="chef-copy">
+      <p class="section-label reveal">05 — Шеф-повар</p>
+      <h2 class="section-title reveal" data-delay="1">Рука, которая знает <em>момент</em></h2>
+      <p class="reveal" data-delay="2">Кухню Barilotto возглавляет Марко Беллини. Десять лет он работал в ресторанах Северной Италии, а затем привёз домой главный принцип: не маскировать продукт, а усиливать его. Отсюда — открытый огонь, минимум декора на тарелке и соусы, которые варятся двое суток.</p>
+      <p class="reveal" data-delay="2">Каждый сезон шеф лично собирает меню с поставщиками: рыбу — с утренних аукционов, овощи — с двух ферм под городом, сыры — с частных сыроварен.</p>
+      <p class="sign reveal" data-delay="3">— Марко Беллини</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= RESERVE ============================= -->
+<section class="section reserve" id="reserve">
+  <div class="wrap reserve-grid">
+    <div class="reserve-media reveal">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=70" alt="Бокалы вина в приглушённом свете бара" loading="lazy">
+      <p class="rm-note">Вечер начинается с брони — остальное мы берём на себя.</p>
+    </div>
+    <div>
+      <p class="section-label reveal">06 — Бронирование</p>
+      <h2 class="section-title reveal" data-delay="1">Оставьте вечер <em>за собой</em></h2>
+      <p class="section-sub reveal" data-delay="2">Заполните форму — администратор подтвердит бронь в течение 15 минут. Столик держим 20 минут после указанного времени.</p>
+      <form class="form js-reserve" novalidate>
+        <div class="field">
+          <label for="rName">Имя</label>
+          <input id="rName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+          <span class="err">Укажите имя</span>
+        </div>
+        <div class="field">
+          <label for="rPhone">Телефон</label>
+          <input id="rPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+          <span class="err">Введите корректный телефон</span>
+        </div>
+        <div class="field">
+          <label for="rDate">Дата</label>
+          <input id="rDate" name="date" type="date" required>
+          <span class="err">Выберите дату (не раньше сегодняшней)</span>
+        </div>
+        <div class="field">
+          <label for="rTime">Время</label>
+          <select id="rTime" name="time" required>
+            <option value="" selected disabled>Выберите время</option>
+            <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option>
+            <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+            <option>21:00</option><option>22:00</option>
+          </select>
+          <span class="err">Выберите время</span>
+        </div>
+        <div class="field">
+          <label for="rGuests">Гости</label>
+          <select id="rGuests" name="guests" required>
+            <option value="" selected disabled>Сколько вас</option>
+            <option value="1">1 гость</option><option value="2">2 гостя</option><option value="3">3 гостя</option>
+            <option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
+            <option value="8">8 гостей</option><option value="10+">10 и более</option>
+          </select>
+          <span class="err">Укажите число гостей</span>
+        </div>
+        <div class="field full">
+          <label for="rComment">Пожелания <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(необязательно)</span></label>
+          <textarea id="rComment" name="comment" placeholder="Например: столик у окна, торт с надписью, аллергии"></textarea>
+        </div>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демонстрационная форма — данные никуда не отправляются.</p>
+        <button class="btn btn-gold" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACTS ============================= -->
+<section class="section" id="contacts">
+  <div class="wrap">
+    <p class="section-label reveal">07 — Контакты</p>
+    <h2 class="section-title reveal" data-delay="1">Мы на связи <em>каждый вечер</em></h2>
+    <div class="contacts-grid reveal" data-delay="2">
+      <div class="contact-card">
+        <h3>Адрес</h3>
+        <p>ул. Тихая набережная, 12<br>исторический центр, 1-й этаж<br>вход с набережной</p>
+      </div>
+      <div class="contact-card">
+        <h3>Связь</h3>
+        <p>
+          <a href="tel:+70000000000">+7 (000) 000-00-00</a><br>
+          <a href="mailto:hello@barilotto.example">hello@barilotto.example</a><br>
+          <a href="#reserve">Забронировать онлайн</a>
+        </p>
+      </div>
+      <div class="contact-card">
+        <h3>Часы работы</h3>
+        <table class="hours">
+          <tr><td>Пн — Чт</td><td>12:00 — 23:00</td></tr>
+          <tr><td>Пт — Сб</td><td>12:00 — 01:00</td></tr>
+          <tr><td>Воскресенье</td><td>12:00 — 22:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="concept-note reveal" data-delay="3">Сайт-концепт. Адрес, телефон и часы работы — демонстрационные данные.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="logo" href="#hero">Baril<span>otto</span></a>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#story">История</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#reserve">Бронирование</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="socials">
+        <a href="#" aria-label="Telegram" title="Telegram (демо)">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.3-.9-2.3-2-1.8L2.7 9.9c-1.3.5-1.2 2.4.1 2.8l4.4 1.4 1.7 5.5c.4 1.2 1.9 1.5 2.7.6l2.5-2.6 4.4 3.2c1 .8 2.6.2 2.9-1.1l2.5-15.1zM8.2 12.9l9.4-6.2c.2-.1.4.1.3.3l-7.7 7.3-.3 3.2-1.7-4.6z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram" title="Instagram (демо)">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.5a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+        </a>
+        <a href="#" aria-label="ВКонтакте" title="ВКонтакте (демо)">
+          <svg viewBox="0 0 24 24"><path d="M12.7 18c-5.5 0-8.6-3.8-8.8-10.1h2.8c.2 4.6 2.1 6.6 3.8 7V7.9h2.6v4c1.6-.2 3.4-2.2 4-4h2.6c-.4 2.5-2.2 4.5-3.7 5.3 1.5.7 3.9 2.6 4.8 5.8h-2.9c-.7-2.3-2.5-4-4.8-4.3V18h-.4z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Barilotto. Все права защищены.</span>
+      <span>Концептуальный сайт. Фотографии и данные — демонстрационные.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================= MODAL ============================= -->
+<div class="modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">✕</button>
+    <h3 id="modalTitle">Бронирование столика</h3>
+    <p>Оставьте контакты — подтвердим бронь в течение 15 минут.</p>
+    <form class="form js-reserve" novalidate>
+      <div class="field">
+        <label for="mName">Имя</label>
+        <input id="mName" name="name" type="text" placeholder="Ваше имя" autocomplete="name" required>
+        <span class="err">Укажите имя</span>
+      </div>
+      <div class="field">
+        <label for="mPhone">Телефон</label>
+        <input id="mPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+        <span class="err">Введите корректный телефон</span>
+      </div>
+      <div class="field">
+        <label for="mDate">Дата</label>
+        <input id="mDate" name="date" type="date" required>
+        <span class="err">Выберите дату (не раньше сегодняшней)</span>
+      </div>
+      <div class="field">
+        <label for="mTime">Время</label>
+        <select id="mTime" name="time" required>
+          <option value="" selected disabled>Выберите время</option>
+          <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option>
+          <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+          <option>21:00</option><option>22:00</option>
+        </select>
+        <span class="err">Выберите время</span>
+      </div>
+      <div class="field full">
+        <label for="mGuests">Гости</label>
+        <select id="mGuests" name="guests" required>
+          <option value="" selected disabled>Сколько вас</option>
+          <option value="1">1 гость</option><option value="2">2 гостя</option><option value="3">3 гостя</option>
+          <option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
+          <option value="8">8 гостей</option><option value="10+">10 и более</option>
+        </select>
+        <span class="err">Укажите число гостей</span>
+      </div>
+      <button class="btn btn-gold" type="submit">Забронировать</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================= LIGHTBOX ============================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Закрыть просмотр">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Предыдущее фото">←</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Следующее фото">→</button>
+</div>
+
+<!-- ============================= TOAST ============================= -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-icon" aria-hidden="true">✓</span>
+  <p><strong>Заявка принята</strong><small>Это демо-отправка: данные не покидают ваш браузер.</small></p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- DATA ---------- */
+  var MENU = [
+    {cat:'starters', name:'Тартар из говядины', desc:'Руккола, каперсы, трюфельный майонез, яичный желток', price:'7 250 ₸', mark:'хит'},
+    {cat:'starters', name:'Карпаччо из сёмги', desc:'Молодой шпинат, лайм, холодное оливковое масло', price:'6 450 ₸'},
+    {cat:'starters', name:'Буррата с печёным перцем', desc:'Базилик, кедровые орехи, бальзамик шестилетней выдержки', price:'5 900 ₸'},
+    {cat:'starters', name:'Крем-суп из тыквы', desc:'Имбирь, кокосовый крем, обжаренные тыквенные семечки', price:'3 800 ₸'},
+    {cat:'starters', name:'Тигровые креветки', desc:'Чесночное масло, лайм, свежая кинза', price:'7 450 ₸', mark:'острое'},
+    {cat:'mains', name:'Стейк рибай на гриле', desc:'Картофельное пюре с трюфельным маслом, соус перигор', price:'14 450 ₸', mark:'хит'},
+    {cat:'mains', name:'Сёмга на гриле', desc:'Крем из цветной капусты, молодая спаржа, лимон конфи', price:'10 700 ₸'},
+    {cat:'mains', name:'Паппарделле с грибами', desc:'Белые грибы, пармезан 24 месяца, трюфельное масло', price:'7 900 ₸'},
+    {cat:'mains', name:'Утиная ножка конфи', desc:'Клюквенный соус, пюре из корня сельдерея', price:'9 450 ₸'},
+    {cat:'mains', name:'Ризотто с трюфелем', desc:'Рис карнароли, пармезан, бульон из белых грибов', price:'8 450 ₸'},
+    {cat:'desserts', name:'Шоколадный фондан', desc:'Тёмный шоколад 70%, жидкое сердце, ванильное мороженое', price:'3 900 ₸', mark:'хит'},
+    {cat:'desserts', name:'Крем-брюле', desc:'Ваниль бурбон, карамельная корочка тростникового сахара', price:'3 200 ₸'},
+    {cat:'desserts', name:'Чизкейк с ягодами', desc:'Творожный крем на песочной основе, малиновый кули', price:'3 600 ₸'},
+    {cat:'desserts', name:'Тирамису', desc:'Савоярди, маскарпоне, какао, эспрессо собственной обжарки', price:'3 450 ₸'},
+    {cat:'drinks', name:'Барилотто сауэр', desc:'Авторский коктейль на основе бурбона, цитрус, взбитый белок', price:'4 250 ₸', mark:'авторский'},
+    {cat:'drinks', name:'Primitivo di Manduria', desc:'Апулия, Италия — насыщенное красное, бокал 175 мл', price:'3 900 ₸'},
+    {cat:'drinks', name:'Итальянский эспрессо', desc:'Смесь арабики средней обжарки, заваривается под заказ', price:'1 900 ₸'},
+    {cat:'drinks', name:'Домашний лимонад', desc:'Лимон, розмарин, тростниковый сахар, 500 мл', price:'2 800 ₸'}
+  ];
+
+  var GALLERY = [
+    {src:'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=70', full:'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=75', alt:'Барная стойка ресторана в тёплом вечернем свете', cap:'Барная стойка'},
+    {src:'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=70', full:'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=75', alt:'Сервировка стола: тёмная посуда и приборы', cap:'Вечерняя сервировка'},
+    {src:'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=1000&q=70', full:'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=1800&q=75', alt:'Горячее блюдо с соусом на каменной тарелке', cap:'С кухни — в зал'},
+    {src:'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1000&q=70', full:'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1800&q=75', alt:'Янтарный коктейль с дымком в бокале', cap:'Авторские коктейли'},
+    {src:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=70', full:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=75', alt:'Десерт с ягодами и сливками на белой тарелке', cap:'Десертная карта'},
+    {src:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=70', full:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=75', alt:'Камерный зал ресторана со свечами на столах', cap:'Камерный зал'}
+  ];
+
+  /* ---------- HEADER SCROLL ---------- */
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- MOBILE NAV ---------- */
+  var burger = document.getElementById('burger');
+  var mobileNav = document.getElementById('mobileNav');
+  function setMobile(open){
+    burger.classList.toggle('open', open);
+    mobileNav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    mobileNav.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    mobileNav.querySelectorAll('a, button').forEach(function(el, i){
+      el.style.transitionDelay = open ? (0.06 * i + 0.1) + 's' : '0s';
+    });
+  }
+  burger.addEventListener('click', function(){ setMobile(!mobileNav.classList.contains('open')); });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setMobile(false); });
+  });
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.14, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- MENU TABS + RENDER ---------- */
+  var menuList = document.getElementById('menuList');
+  var tabs = document.querySelectorAll('#menuTabs .tab');
+
+  function renderMenu(cat){
+    menuList.innerHTML = '';
+    var items = MENU.filter(function(m){ return m.cat === cat; });
+    items.forEach(function(m, i){
+      var row = document.createElement('div');
+      row.className = 'menu-item';
+      row.style.animationDelay = (i * 0.05) + 's';
+      var nameHTML = '<span>' + m.name + '</span><span class="dots" aria-hidden="true"></span>' +
+        (m.mark ? '<span class="mark">' + m.mark + '</span>' : '');
+      row.innerHTML =
+        '<div class="menu-item-name">' + nameHTML + '</div>' +
+        '<div class="menu-item-price">' + m.price + '</div>' +
+        '<p class="menu-item-desc">' + m.desc + '</p>';
+      menuList.appendChild(row);
+    });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      renderMenu(tab.dataset.cat);
+    });
+  });
+  renderMenu('starters');
+
+  /* ---------- GALLERY BUILD + LIGHTBOX ---------- */
+  var grid = document.getElementById('galleryGrid');
+  GALLERY.forEach(function(g, i){
+    var btn = document.createElement('button');
+    btn.className = 'gallery-item reveal';
+    btn.type = 'button';
+    btn.dataset.index = i;
+    btn.dataset.caption = g.cap;
+    btn.setAttribute('aria-label', 'Открыть фото: ' + g.cap);
+    var img = document.createElement('img');
+    img.src = g.src; img.alt = g.alt; img.loading = 'lazy';
+    btn.appendChild(img);
+    grid.appendChild(btn);
+    io.observe(btn);
+  });
+
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCaption = document.getElementById('lbCaption');
+  var lbIndex = 0;
+
+  function openLightbox(i){
+    lbIndex = (i + GALLERY.length) % GALLERY.length;
+    var g = GALLERY[lbIndex];
+    lbImg.src = g.full;
+    lbImg.alt = g.alt;
+    lbCaption.textContent = g.cap + ' · ' + (lbIndex + 1) + ' / ' + GALLERY.length;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  grid.addEventListener('click', function(e){
+    var item = e.target.closest('.gallery-item');
+    if(item) openLightbox(parseInt(item.dataset.index, 10));
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', function(){ openLightbox(lbIndex - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ openLightbox(lbIndex + 1); });
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+
+  /* ---------- MODAL ---------- */
+  var modal = document.getElementById('reserveModal');
+  var lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ document.getElementById('mName').focus(); }, 300);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-modal-open]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(mobileNav.classList.contains('open')) setMobile(false);
+      openModal();
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+
+  /* ---------- ESC ---------- */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(lightbox.classList.contains('open')) closeLightbox();
+      else if(modal.classList.contains('open')) closeModal();
+      else if(mobileNav.classList.contains('open')) setMobile(false);
+    }
+    if(lightbox.classList.contains('open')){
+      if(e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+      if(e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    }
+  });
+
+  /* ---------- TOAST ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(){
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 5200);
+  }
+
+  /* ---------- FORM VALIDATION ---------- */
+  var phoneRe = /^[+()\-.\s\d]{7,20}$/;
+  function todayStr(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  document.querySelectorAll('input[type="date"]').forEach(function(inp){
+    inp.min = todayStr();
+  });
+
+  function validateField(input){
+    var field = input.closest('.field');
+    var ok = true;
+    var v = input.value.trim();
+    if(input.required && !v) ok = false;
+    if(ok && input.type === 'tel' && v && !phoneRe.test(v)) ok = false;
+    if(ok && input.type === 'date' && v && v < todayStr()) ok = false;
+    field.classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+
+  document.querySelectorAll('.js-reserve').forEach(function(form){
+    form.addEventListener('input', function(e){
+      var f = e.target.closest('.field');
+      if(f && f.classList.contains('invalid')) validateField(e.target);
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var valid = true;
+      form.querySelectorAll('input, select, textarea').forEach(function(inp){
+        if(inp.required) if(!validateField(inp)) valid = false;
+        else if(inp.value.trim()) if(!validateField(inp)) valid = false;
+      });
+      if(!valid){
+        var firstBad = form.querySelector('.field.invalid input, .field.invalid select');
+        if(firstBad) firstBad.focus();
+        return;
+      }
+      form.reset();
+      form.querySelectorAll('.field.invalid').forEach(function(f){ f.classList.remove('invalid'); });
+      if(modal.classList.contains('open')) closeModal();
+      showToast();
+    });
+  });
+})();
+</script>
+</body>
+</html>
