@@ -10,3 +10,6 @@ node_modules/
 .playwright-mcp/
 .DS_Store
 Thumbs.db
+
+# Отчёт аудита и скриншоты, только локально
+_audit-2026-12-13/

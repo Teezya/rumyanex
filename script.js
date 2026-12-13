@@ -20,6 +20,7 @@
       menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       menu.hidden = !open;
       document.body.classList.toggle('menu-open', open);
+      $$('main, .site-footer').forEach(element => { element.inert = open; });
     };
     menuButton.addEventListener('click', () => setMenu(menu.hidden));
     $$('a', menu).forEach(link => link.addEventListener('click', () => setMenu(false)));
@@ -142,14 +143,15 @@
   if (/^#case-[a-z]+$/.test(location.hash)) openCase(location.hash.slice(1));
 
   /* Opens a Telegram chat with the message as a draft. t.me rejects URLs longer than
-     about 4 KB, so a long message goes to the clipboard and the chat opens empty. */
-  window.openTelegramDraft = (chat, text) => {
+     about 4 KB, so a long message goes to the clipboard and the chat opens empty.
+     Pass open = false outside a click handler: browsers block such popups. */
+  window.openTelegramDraft = (chat, text, open = true) => {
     const draft = `${chat}?text=${encodeURIComponent(text)}`;
     const fits = draft.length <= 3700;
     const copied = fits ? Promise.resolve(false)
       : (navigator.clipboard?.writeText(text) ?? Promise.reject()).then(() => true, () => false);
     const url = fits ? draft : chat;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    if (open) window.open(url, '_blank', 'noopener,noreferrer');
     return { url, fits, copied };
   };
 

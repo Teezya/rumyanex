@@ -13,10 +13,10 @@ insert into public.review_admins (user_id) values ('ВСТАВЬ_UUID_ПОЛЬЗ
 Это единственный способ дать админ-доступ: не используй user metadata или пароль в HTML.
 
 ## 3. Включить базу
-Прежний проект Supabase больше не существует, поэтому база отключена и форма отзывов отправляет текст через Telegram. Чтобы вернуть модерацию, создай новый проект Supabase, впиши его Project URL и publishable key (`sb_publishable_…`) или legacy `anon` key в `supabase-config.js` и поставь `enabled: true`. Пока URL или ключ пустые, подключения не будет. Публичный ключ можно хранить на сайте при включённом RLS. Никогда не добавляй `service_role` или `sb_secret_…` в репозиторий: такой ключ обходит RLS. Если он попадёт в конфиг, сайт не станет подключаться, но ключ всё равно будет опубликован, и его нужно сразу перевыпустить.
+База подключена: отзывы сохраняются в Supabase и ждут модерации. Если отключить её (`enabled: false`), форма будет отправлять текст через Telegram. Чтобы перейти на другой проект Supabase, впиши его Project URL и publishable key (`sb_publishable_…`) или legacy `anon` key в `supabase-config.js` и поставь `enabled: true`. Пока URL или ключ пустые, подключения не будет. Публичный ключ можно хранить на сайте при включённом RLS. Никогда не добавляй `service_role` или `sb_secret_…` в репозиторий: такой ключ обходит RLS. Если он попадёт в конфиг, сайт не станет подключаться, но ключ всё равно будет опубликован, и его нужно сразу перевыпустить.
 
 ## 4. Опубликовать
-Отправь изменённый `supabase-config.js` в ветку `main` репозитория `Teezya/rumyanex`, GitHub Pages обновит сайт сам. Убедись, что `index.html`, `reviews.html`, `admin.html`, `supabase-schema.sql`, `supabase-config.js` лежат в корне сайта.
+Отправь изменённый `supabase-config.js` в ветку `main` репозитория `Teezya/rumyanex`, GitHub Pages обновит сайт сам. Убедись, что `index.html`, `reviews.html`, `admin.html`, `supabase-schema.sql`, `supabase-config.js`, `supabase-client.js` лежат в корне сайта.
 
 ## 5. Адреса
 - Главная: `/rumyanex/`

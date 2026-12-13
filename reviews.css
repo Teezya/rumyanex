@@ -13,7 +13,7 @@
 .review-form{background:var(--raised);border-color:var(--line);box-shadow:none}
 .consent{display:flex;gap:12px;align-items:flex-start;color:var(--color-muted);font-size:15px}
 .consent input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--color-primary)}
-.form-feedback{min-height:1.6em;color:var(--color-primary)}
+.form-feedback{color:var(--color-primary)}
 .form-feedback a{text-decoration:underline;text-underline-offset:4px}
 .button:disabled{opacity:.6;cursor:wait}
 @media(max-width:800px){.review-layout,.reviews-grid{grid-template-columns:minmax(0,1fr)}}

@@ -2,21 +2,12 @@
    moderated in the database. Otherwise the form opens a ready message in Telegram. */
 (() => {
   const TELEGRAM = 'https://t.me/barsikmachi';
-  const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   const config = window.RUMYAN1X_SUPABASE;
   const useDatabase = Boolean(config?.enabled && config.url && config.anonKey);
   const form = document.querySelector('#review-form');
   const list = document.querySelector('#reviews-list');
   const feedback = document.querySelector('#form-feedback');
   const button = form.querySelector('button[type=submit]');
-
-  const connect = useDatabase ? new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = SDK;
-    script.onload = () => resolve(window.supabase.createClient(config.url, config.anonKey));
-    script.onerror = reject;
-    document.head.append(script);
-  }) : null;
 
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -25,12 +16,39 @@
     return node;
   };
 
+  /* The empty state from the HTML is shown only when the database confirms there are no reviews */
+  const emptyState = list.firstElementChild;
+  function showNotice(title, text, retry) {
+    const box = element('div', '', 'reviews-empty');
+    box.append(element('h2', title), element('p', text));
+    if (retry) {
+      const again = element('button', 'Загрузить ещё раз', 'button button-glass');
+      again.type = 'button';
+      again.addEventListener('click', loadReviews);
+      box.append(again);
+    }
+    list.replaceChildren(box);
+  }
+
   async function loadReviews() {
-    const client = await connect;
+    list.style.minHeight = `${list.offsetHeight}px`; /* the form below must not jump */
+    showNotice('Загружаем отзывы', 'Это займёт пару секунд.');
+    try {
+      await renderReviews();
+    } catch {
+      showNotice('Не удалось загрузить отзывы', 'Проверьте соединение и попробуйте ещё раз.', true);
+    } finally {
+      list.style.minHeight = '';
+    }
+  }
+
+  async function renderReviews() {
+    const client = await window.connectReviews();
     const { data, error } = await client.from('reviews')
       .select('id,name,project,rating,review,created_at')
       .eq('status', 'approved').order('created_at', { ascending: false });
-    if (error || !data.length) return;
+    if (error) throw error;
+    if (!data.length) { list.replaceChildren(emptyState); return; }
     list.replaceChildren(...data.map(item => {
       const card = element('article', '', 'review-card');
       const top = element('div', '', 'review-card-top');
@@ -43,22 +61,23 @@
     }));
   }
 
-  function sendToTelegram(review) {
+  function sendToTelegram(review, failed = false) {
     const text = ['Отзыв для RUMYAN1X', `Имя: ${review.name}\nПроект: ${review.project}\nОценка: ${review.rating}/5`,
       review.review, 'Разрешаю связаться со мной и опубликовать отзыв.'].join('\n\n');
-    const result = window.openTelegramDraft(TELEGRAM, text);
-    const link = element('a', 'Открыть ещё раз');
+    const result = window.openTelegramDraft(TELEGRAM, text, !failed);
+    const link = element('a', failed ? 'Отправить через Telegram' : 'Открыть ещё раз');
     link.href = result.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    feedback.replaceChildren('Отзыв подготовлен и открыт в Telegram. Нажмите там «Отправить». ', link);
+    const intro = failed ? 'Сайт не смог сохранить отзыв, но текст не потерян. ' : '';
+    feedback.replaceChildren(intro || 'Отзыв подготовлен и открыт в Telegram. Нажмите там «Отправить». ', link);
     if (result.fits) return;
     const full = element('textarea', text, 'copy-fallback');
     full.readOnly = true;
     full.setAttribute('aria-label', 'Текст отзыва');
-    feedback.replaceChildren('Отзыв длинный. Скопируйте текст и вставьте его в чат Telegram. ', link, full);
+    feedback.replaceChildren(intro + 'Отзыв длинный. Скопируйте текст и вставьте его в чат Telegram. ', link, full);
     result.copied.then(copied => {
-      if (copied) feedback.firstChild.textContent = 'Отзыв длинный, поэтому текст уже скопирован. Вставьте его в чат Telegram. ';
+      if (copied) feedback.firstChild.textContent = intro + 'Отзыв длинный, поэтому текст уже скопирован. Вставьте его в чат Telegram. ';
     });
   }
 
@@ -82,14 +101,15 @@
     };
     if (!useDatabase) { sendToTelegram(review); return; }
     button.disabled = true;
+    feedback.textContent = 'Отправляем отзыв…';
     try {
-      const client = await connect;
+      const client = await window.connectReviews();
       const { error } = await client.from('reviews').insert({ ...review, permission_to_contact: true, status: 'pending' });
       if (error) throw error;
       form.reset();
-      feedback.textContent = 'Отзыв сохранён и отправлен на проверку.';
+      feedback.textContent = 'Спасибо! Отзыв сохранён и отправлен на проверку.';
     } catch {
-      sendToTelegram(review);
+      sendToTelegram(review, true);
     } finally {
       button.disabled = false;
     }
@@ -98,6 +118,6 @@
   if (useDatabase) {
     document.querySelector('#review-how').textContent = 'Отзыв сохранится и появится на сайте после проверки.';
     button.textContent = 'Отправить на проверку';
-    loadReviews().catch(() => {});
+    loadReviews();
   }
 })();

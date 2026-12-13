@@ -1,294 +1,481 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eee9df">
-  <meta name="description" content="FORMA Studio — пространство красоты, ухода и индивидуального подхода.">
-  <title>FORMA Studio — пространство красоты</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#eeeae1;--cream:#e5dfd3;--sand:#c8b9a4;--ink:#30271f;--muted:#766c60;--line:rgba(48,39,31,.18);--white:#f8f6f1;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--display:"Manrope",Arial,sans-serif;--wrap:1240px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}body.locked{overflow:hidden}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{color:inherit}.wrap{width:min(var(--wrap),calc(100% - 64px));margin-inline:auto}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}.section{padding:118px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2{font:400 clamp(38px,5vw,66px)/1.02 var(--serif);letter-spacing:-.04em;margin:13px 0 0}.section-head p{max-width:330px;color:var(--muted);margin:0;font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--white);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,transform .25s;cursor:pointer}.btn:hover{background:transparent;color:var(--ink);transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8a6e4f;outline-offset:4px}.btn.light{background:transparent;color:var(--ink)}.btn.light:hover{background:var(--ink);color:var(--white)}.arrow{font-size:17px;line-height:1}.site-header{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(238,234,225,.94);backdrop-filter:blur(14px)}.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.brand{font:600 25px/1 var(--display);letter-spacing:.19em}.brand span{font:400 9px var(--sans);letter-spacing:.24em;display:block;margin-top:7px;color:var(--muted)}.nav{display:flex;gap:30px;align-items:center}.nav a,.header-book{font-size:10px;text-transform:uppercase;letter-spacing:.12em;transition:opacity .2s}.nav a:hover,.header-book:hover{opacity:.55}.header-right{display:flex;justify-content:flex-end;align-items:center;gap:25px}.header-book{border-bottom:1px solid var(--ink);padding-bottom:5px}.menu-toggle{display:none;border:0;background:none;padding:10px;cursor:pointer}.menu-toggle span{display:block;width:22px;height:1px;background:var(--ink);margin:6px}
-    .hero{padding:34px 0 0}.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;min-height:630px;align-items:stretch}.hero-copy{padding:68px 7% 55px 0;display:flex;flex-direction:column;justify-content:space-between}.hero-kicker{display:flex;align-items:center;gap:12px}.hero-kicker:before{content:"";width:34px;height:1px;background:var(--sand)}.hero h1{font:400 clamp(58px,8vw,112px)/.91 var(--serif);letter-spacing:-.065em;margin:52px 0 26px}.hero h1 em{font-weight:400;color:#9b8871}.hero-desc{max-width:345px;color:var(--muted);font-size:14px;margin:0 0 34px}.hero-bottom{display:flex;align-items:center;gap:28px}.hero-note{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.hero-image{position:relative;min-height:630px;overflow:hidden;background:#c9bdae}.hero-image img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.hero-image:hover img{transform:scale(1.035)}.image-stamp{position:absolute;bottom:26px;left:26px;background:var(--paper);padding:14px 18px;font-size:9px;letter-spacing:.16em;text-transform:uppercase}.hero-index{position:absolute;right:25px;top:25px;color:white;font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl}
-    .intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:10%;align-items:start}.intro-aside{padding-top:10px}.intro-aside .eyebrow{margin-bottom:18px}.intro-aside p{max-width:220px;color:var(--muted);font-size:13px}.intro-main h2{font:400 clamp(35px,5vw,64px)/1.12 var(--serif);letter-spacing:-.04em;margin:0 0 28px;max-width:800px}.intro-main h2 em{color:#9b8871;font-weight:400}.intro-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.intro-bottom p{max-width:430px;color:var(--muted);font-size:13px;margin:0}
-    .services{background:var(--cream)}.service-filters{display:flex;gap:9px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:10px 16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:var(--ink);border-color:var(--ink);color:var(--white)}.service-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:8%}.service-aside{position:relative;min-height:480px}.service-aside img{height:430px}.service-aside-note{position:absolute;right:-15px;bottom:0;background:var(--paper);padding:20px 23px;max-width:190px;font:italic 17px/1.3 var(--serif)}.service-list{border-top:1px solid var(--line)}.service-item{display:grid;grid-template-columns:45px 1fr auto;gap:15px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .25s}.service-item:hover{padding-left:9px}.service-num{font-size:10px;color:var(--muted)}.service-name{font:400 25px/1.2 var(--serif)}.service-meta{font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:5px}.service-price{font-size:12px;white-space:nowrap}.service-book{border:0;background:none;font-size:20px;margin-left:12px;cursor:pointer;transition:transform .2s}.service-book:hover{transform:translateX(4px)}.service-item[hidden]{display:none}
-    .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.price-column h3{font:400 32px var(--serif);margin:0 0 22px}.price-row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:15px 0;font-size:13px}.price-row span:last-child{white-space:nowrap;color:var(--muted)}.price-foot{font-size:11px;color:var(--muted);margin-top:26px}
-    .team{background:#ded6c9}.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.team-card:nth-child(2){margin-top:58px}.team-photo{height:420px;overflow:hidden;background:#c8b9a4}.team-photo img{transition:transform .8s}.team-card:hover img{transform:scale(1.04)}.team-info{display:flex;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid var(--line);margin-top:14px}.team-info h3{font:400 23px var(--serif);margin:0}.team-info p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:5px 0}.team-no{font-size:10px;color:var(--muted)}
-    .gallery-grid{display:grid;grid-template-columns:1.05fr .72fr 1.05fr;grid-template-rows:260px 240px;gap:15px}.gallery-item{position:relative;overflow:hidden;background:var(--cream);cursor:zoom-in}.gallery-item:nth-child(1){grid-row:span 2}.gallery-item:nth-child(2){margin-top:35px}.gallery-item:nth-child(3){grid-row:span 2}.gallery-item:nth-child(4){margin-bottom:35px}.gallery-item img{transition:transform .8s}.gallery-item:hover img{transform:scale(1.05)}.gallery-label{position:absolute;left:14px;bottom:14px;background:var(--paper);padding:7px 11px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
-    .reviews{background:var(--ink);color:var(--paper)}.reviews .eyebrow,.reviews .section-head p{color:#b9ad9d}.reviews .section-head h2{color:var(--paper)}.review-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center}.review-main{border-top:1px solid rgba(238,234,225,.3);padding-top:28px}.quote-mark{font:90px/.7 var(--serif);color:#a99377}.review-main blockquote{font:400 clamp(27px,3.7vw,46px)/1.2 var(--serif);margin:24px 0 35px;max-width:740px}.review-author{display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c6b9a8}.review-side{border-left:1px solid rgba(238,234,225,.25);padding-left:32px}.review-side p{font:400 21px/1.35 var(--serif);color:#ded5c9}.review-disclaimer{font-size:10px;color:#a99c8c;margin-top:24px}
-    .booking{background:#e4ded2}.booking-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%}.booking-copy h2{font:400 clamp(43px,5vw,66px)/1 var(--serif);letter-spacing:-.04em;margin:17px 0 24px}.booking-copy p{max-width:310px;color:var(--muted);font-size:13px}.booking-details{margin-top:55px;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:23px 18px}.field{display:flex;flex-direction:column;gap:9px}.field.full{grid-column:1/-1}.field label{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}.field input,.field select{width:100%;height:48px;border:0;border-bottom:1px solid #a99d8e;background:transparent;color:var(--ink);border-radius:0;padding:0 2px;outline:none}.field input:focus,.field select:focus{border-color:var(--ink)}.field input::placeholder{color:#a69b8e}.form-note{grid-column:1/-1;font-size:10px;color:var(--muted);margin:-6px 0 0}.booking-form .btn{grid-column:1/-1;justify-self:start;margin-top:8px}.form-error{grid-column:1/-1;color:#8c3c2d;font-size:12px;min-height:16px}
-    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%}.contact-copy h2{font:400 clamp(40px,5vw,62px)/1.03 var(--serif);margin:15px 0 30px}.contact-line{border-top:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:20px;font-size:12px}.contact-line span:first-child{color:var(--muted)}.map-panel{min-height:390px;position:relative;overflow:hidden;background:#d9d1c4;display:flex;align-items:center;justify-content:center}.map-panel:before,.map-panel:after{content:"";position:absolute;width:150%;height:1px;background:rgba(111,99,82,.28);transform:rotate(-28deg)}.map-panel:after{transform:rotate(38deg)}.map-lines{position:absolute;inset:-40px;background:repeating-linear-gradient(25deg,transparent 0 54px,rgba(111,99,82,.12) 55px 57px,transparent 58px 95px),repeating-linear-gradient(112deg,transparent 0 80px,rgba(111,99,82,.12) 81px 83px,transparent 84px 140px)}.map-pin{position:relative;z-index:1;text-align:center;background:var(--paper);padding:22px 28px;box-shadow:0 12px 35px #51463820}.pin-dot{width:10px;height:10px;border-radius:50%;background:#806b52;margin:0 auto 12px;box-shadow:0 0 0 7px #806b5220}.map-pin strong{display:block;font:400 23px var(--serif)}.map-pin small{display:block;margin-top:5px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-    footer{background:var(--cream);padding:32px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}.footer-brand{font:600 20px var(--display);letter-spacing:.18em}.footer-copy,.footer-links{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:var(--ink)}
-    .modal,.lightbox{position:fixed;inset:0;z-index:50;background:rgba(28,23,18,.68);display:none;align-items:center;justify-content:center;padding:20px}.modal.open,.lightbox.open{display:flex}.modal-card{background:var(--paper);width:min(460px,100%);padding:42px;position:relative;text-align:center}.modal-close,.lightbox-close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:25px;cursor:pointer}.modal-card .eyebrow{margin-bottom:18px}.modal-card h2{font:400 38px var(--serif);margin:0 0 12px}.modal-card p{font-size:13px;color:var(--muted);margin:0 0 25px}.lightbox img{max-width:min(1000px,90vw);max-height:85vh;width:auto;height:auto;object-fit:contain}.lightbox-close{color:white;right:28px;top:20px;font-size:34px}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
-    @media(max-width:900px){.wrap{width:min(100% - 42px,var(--wrap))}.nav{gap:17px}.nav a{font-size:9px}.hero-grid{min-height:540px}.hero-image{min-height:540px}.hero-copy{padding-top:55px}.service-layout{gap:5%}.service-aside img{height:370px}.team-photo{height:340px}.gallery-grid{grid-template-rows:220px 200px}.section{padding:90px 0}}
-    @media(max-width:700px){html{scroll-padding-top:72px}.wrap{width:calc(100% - 36px)}.site-header{height:70px}.header-inner{grid-template-columns:1fr auto}.brand{font-size:22px}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:24px 25px 30px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.nav.open{display:flex}.nav a{font-size:11px}.header-right{gap:14px}.header-book{font-size:9px}.menu-toggle{display:block}.hero{padding-top:14px}.hero-grid{display:flex;flex-direction:column;min-height:0}.hero-copy{padding:40px 0 30px;min-height:440px}.hero h1{font-size:clamp(65px,17vw,100px);margin:45px 0 20px}.hero-desc{font-size:13px;max-width:300px}.hero-image{min-height:410px;height:105vw;max-height:520px}.image-stamp{bottom:15px;left:15px}.section{padding:76px 0}.section-head{display:block;margin-bottom:32px}.section-head h2{font-size:48px}.section-head p{margin-top:18px}.intro{grid-template-columns:1fr;gap:35px}.intro-aside{display:flex;justify-content:space-between;align-items:start;gap:20px}.intro-aside p{margin:0}.intro-main h2{font-size:39px}.intro-bottom{display:block}.intro-bottom p{margin-bottom:25px}.service-layout{grid-template-columns:1fr;gap:35px}.service-aside{min-height:0}.service-aside img{height:340px;width:82%}.service-aside-note{right:0;bottom:-10px}.service-name{font-size:22px}.service-item{grid-template-columns:28px 1fr auto;gap:9px;padding:18px 0}.service-price{font-size:11px}.service-book{margin-left:2px}.price-grid{grid-template-columns:1fr;gap:40px}.team-grid{grid-template-columns:1fr 1fr;gap:25px 14px}.team-card:nth-child(2){margin-top:35px}.team-card:nth-child(3){grid-column:1/-1;width:75%;margin-left:auto}.team-photo{height:clamp(210px,65vw,330px)}.team-info{display:block}.team-info h3{font-size:21px}.team-no{display:none}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:260px 190px 230px;gap:10px}.gallery-item:nth-child(1){grid-row:span 2}.gallery-item:nth-child(2){margin-top:25px}.gallery-item:nth-child(3){grid-row:span 2}.gallery-item:nth-child(4){margin-bottom:25px}.review-grid{grid-template-columns:1fr;gap:30px}.review-side{border-left:0;border-top:1px solid rgba(238,234,225,.25);padding:22px 0 0}.review-main blockquote{font-size:31px}.booking-layout{grid-template-columns:1fr;gap:40px}.booking-details{margin-top:30px}.booking-form{gap:20px 12px}.field label{font-size:8px}.field input,.field select{font-size:13px}.contact-grid{grid-template-columns:1fr;gap:35px}.map-panel{min-height:300px}.footer-inner{flex-wrap:wrap}.footer-copy{order:3;width:100%}.footer-links{gap:13px}}
-    @media(max-width:390px){.wrap{width:calc(100% - 30px)}.hero h1{font-size:63px}.hero-copy{min-height:410px}.hero-bottom{gap:15px}.btn{padding:0 17px}.booking-form{grid-template-columns:1fr}.field.full,.booking-form .btn,.form-error,.form-note{grid-column:1}.team-grid{gap:22px 10px}.team-photo{height:210px}.team-info h3{font-size:18px}.gallery-grid{grid-template-rows:220px 170px 200px}.modal-card{padding:38px 23px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D9CCF1">
+<meta name="description" content="FORMA: концепция студии красоты в Кокшетау. Волосы, ногти, уход за лицом и макияж, запись с подбором мастера.">
+<title>FORMA: студия красоты</title>
+<link rel="canonical" href="https://teezya.github.io/rumyanex/demos/forma/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://teezya.github.io/rumyanex/demos/forma/">
+<meta property="og:title" content="FORMA: студия красоты">
+<meta property="og:description" content="FORMA: концепция студии красоты в Кокшетау. Волосы, ногти, уход за лицом и макияж, запись с подбором мастера.">
+<meta property="og:image" content="https://teezya.github.io/rumyanex/assets/work/forma-1280.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="810">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h16a16 16 0 0 1 16 16v16H16A16 16 0 0 1 0 16z' fill='%232F1B3C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FFB597'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--lilac:#D9CCF1;--plum:#2F1B3C;--peach:#FFB597;--milk:#FCF9FD;--mint:#CBE5D8;--soft:#6B5778;--hh:92px;--pad:clamp(18px,4.4vw,72px);--ease:cubic-bezier(.5,.05,.1,1);--from:scale(.9);--veil:rgba(47,27,60,.6);
+ --petal:0 50% 0 50%/0 50% 0 50%;--arch:50% 50% 12% 12%/42% 42% 10% 10%;--round:50% 50% 50% 50%/50% 50% 50% 50%;--drop:50% 0 50% 50%/50% 0 50% 50%}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px);scrollbar-gutter:stable}
+body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0;min-width:0}
+img,svg{display:block;max-width:100%}
+img{height:auto;object-fit:cover}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:not-allowed}
+[hidden]{display:none!important}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:200;padding:12px 18px;background:#fff;color:#000}
+.skip:focus{top:12px}
+html.locked,html:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;opacity:0;transform:var(--from);transition:opacity .35s,transform .45s var(--ease),overlay .45s allow-discrete,display .45s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+dialog::backdrop{background:var(--veil);opacity:0;transition:opacity .35s,overlay .45s allow-discrete,display .45s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;transform:var(--from)}dialog[open]::backdrop{opacity:0}}
+body{background:var(--milk);color:var(--plum);font:400 17px/1.6 "Nunito Sans","Segoe UI",sans-serif}
+:focus-visible{outline:3px solid #7B4FC9;outline-offset:3px}
+h1,h2,h3{font-family:"Tenor Sans","Segoe UI",sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(38px,5.2vw,82px)}
+h3{font-size:27px}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+.sec{padding-block:clamp(80px,10vw,160px)}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;background:var(--plum);color:#fff;font-weight:700;text-decoration:none;border-radius:29px 29px 29px 29px;transition:border-radius .45s var(--ease),background .3s,color .3s,scale .2s}
+.btn:active{scale:.96}
+@media(hover:hover){.btn:hover{border-radius:4px 29px 4px 29px;background:#4A2E5E}}
+.btn.peach{background:var(--peach);color:var(--plum)}
+@media(hover:hover){.btn.peach:hover{background:#FFC8B1}}
+
+/* Floating header */
+.top{position:sticky;top:14px;z-index:50;height:64px;margin:14px max(var(--pad),calc((100% - 1560px)/2 + var(--pad))) -78px;background:rgba(252,249,253,.94);box-shadow:0 0 0 1px rgba(47,27,60,.1);backdrop-filter:blur(12px);border-radius:32px;display:flex;align-items:center;gap:26px;padding:0 10px 0 28px}
+.logo{font:400 25px/1 "Tenor Sans",sans-serif;letter-spacing:.06em;text-decoration:none;margin-right:auto;padding-block:10px}
+.nav{display:flex;gap:6px}
+.nav a{text-decoration:none;padding:9px 15px;border-radius:20px;transition:background .25s,border-radius .4s var(--ease)}
+.nav a:hover{background:var(--lilac);border-radius:2px 20px 2px 20px}
+.top .btn{min-height:46px;padding:0 24px}
+.burger{display:none;width:46px;height:46px;place-content:center;gap:8px;border-radius:50%;background:var(--plum);color:#fff}
+.burger i{display:block;width:20px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+.burger[aria-expanded=true] i:first-child{transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:translateY(-5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:49;background:var(--peach);display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 50px;visibility:hidden;clip-path:inset(0 0 100% 100% round 0 0 0 100%);transition:clip-path .65s var(--ease),visibility .65s}
+#menu.open{visibility:visible;clip-path:inset(0 round 0)}
+#menu a{font:400 clamp(40px,12vw,64px)/1.3 "Tenor Sans",sans-serif;text-decoration:none}
+
+/* Hero: a service picks the form */
+.hero{background:var(--lilac);--c:#fff;transition:background .7s}
+.hero[data-k=nails]{background:var(--peach)}.hero[data-k=cosmo]{background:var(--mint)}.hero[data-k=makeup]{background:#F3C6D6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px clamp(26px,5vw,90px);align-items:center;min-height:min(920px,100svh);padding-block:120px 50px}
+.hero h1{font-size:clamp(52px,8.3vw,140px);line-height:.96}
+.hero p{max-width:27em;margin:26px 0 30px;font-size:19px}
+.form{position:relative;justify-self:center;width:min(100%,600px,66svh);aspect-ratio:.86;overflow:hidden;border-radius:var(--petal);transition:border-radius 1s var(--ease)}
+[data-k=nails] .form{border-radius:var(--arch)}[data-k=cosmo] .form{border-radius:var(--round)}[data-k=makeup] .form{border-radius:var(--drop)}
+.form img{position:absolute;inset:0;width:100%;height:100%;opacity:0;scale:1.12;transition:opacity .7s,scale 1.2s var(--ease)}
+.form img.on{opacity:1;scale:1}
+.js .form{animation:bloom 1.2s var(--ease) both}
+@keyframes bloom{from{border-radius:50%;scale:.3;opacity:0}}
+.kinds{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.kinds button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 12px;border-radius:28px;background:rgba(255,255,255,.5);transition:background .3s}
+.kinds button:hover{background:rgba(255,255,255,.85)}
+.kinds button[aria-pressed=true]{background:#fff;font-weight:700}
+.sh{width:34px;height:34px;background:var(--plum);border-radius:var(--petal);flex:none;display:block;transition:rotate .6s var(--ease)}
+.sh.nails{border-radius:var(--arch);width:26px;margin-inline:4px}.sh.cosmo{border-radius:50%}.sh.makeup{border-radius:var(--drop)}
+button:hover>.sh{rotate:90deg}button:hover>.sh.nails{rotate:180deg}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(30px,6vw,110px);align-items:end}
+.about h2{font-size:clamp(32px,4.1vw,64px);line-height:1.12}
+
+/* Price list */
+.price{background:#F1EAFA}
+.price-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:end}
+.price-head p{max-width:25em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 18px}
+.tabs button{min-height:48px;padding:0 22px;border-radius:24px;background:#fff;transition:background .25s,color .25s,border-radius .4s var(--ease)}
+.tabs button:hover{background:var(--lilac)}
+.tabs button[aria-pressed=true]{background:var(--plum);color:#fff;border-radius:2px 24px 2px 24px}
+.srv{display:grid;grid-template-columns:54px minmax(0,1fr) 9em 9em auto;gap:22px;align-items:center;padding:15px 16px;background:#fff;border-radius:34px;margin-bottom:8px;transition:background .3s,border-radius .55s var(--ease)}
+.js .srv{animation:enter .5s var(--ease) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}}
+.srv .sh{width:48px;height:48px;background:var(--lilac)}
+.srv .sh.nails{width:38px;background:var(--peach)}.srv .sh.cosmo{background:var(--mint)}.srv .sh.makeup{background:#F3C6D6}
+.srv .btn{min-height:48px;padding:0 24px}
+.srv b{font-size:19px;white-space:nowrap}
+@media(hover:hover){.srv:hover{border-radius:4px 34px 4px 34px}.srv:hover .sh{rotate:90deg}.srv:hover .sh.nails{rotate:180deg}}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.4vw,56px);margin-top:clamp(34px,4.4vw,70px)}
+.team li:nth-child(2){margin-top:70px}
+.team .pic{overflow:hidden;aspect-ratio:.86;border-radius:var(--petal);transition:border-radius .9s var(--ease)}
+.team li:nth-child(2) .pic{border-radius:var(--arch)}.team li:nth-child(3) .pic{border-radius:var(--drop)}
+@media(hover:hover){.team li:hover .pic{border-radius:var(--round)}}
+.js .team .pic[data-in]{scale:.72;opacity:0;transition:scale .9s var(--ease),opacity .6s,border-radius .9s var(--ease)}
+.js .team .pic.in{scale:1;opacity:1}
+.team img{width:100%;height:100%;object-position:50% 25%}
+.team h3{margin:22px 0 4px}
+.team button{margin-top:12px;font-weight:700;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--peach);text-underline-offset:6px}
+.team button:hover{text-decoration-color:currentColor}
+
+.look{background:var(--plum);color:#fff;overflow:hidden}
+.look .grid{display:grid;grid-template-columns:1.25fr .8fr 1fr 1fr;gap:clamp(10px,1.5vw,24px);margin-top:clamp(30px,4vw,60px);height:clamp(300px,32vw,520px)}
+.look .grid button{overflow:hidden;border-radius:var(--r);transition:border-radius .8s var(--ease)}
+.look .grid img{width:100%;height:100%}
+.look .grid button:nth-child(1){--r:24px 24px 24px 24px}.look .grid button:nth-child(2){--r:200px 200px 24px 24px}.look .grid button:nth-child(3){--r:0 200px 0 200px}.look .grid button:nth-child(4){--r:200px 0 200px 200px}
+@media(hover:hover){.look .grid button:hover{border-radius:24px}}
+.look :focus-visible{outline-color:var(--peach)}
+.quote{margin-top:clamp(60px,8vw,120px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px 70px;align-items:end}
+.quote blockquote{font:400 clamp(28px,3.5vw,56px)/1.16 "Tenor Sans",sans-serif;letter-spacing:-.015em}
+.quote p{color:#C9B8D8}
+
+/* Booking */
+.book .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px clamp(30px,5vw,90px);align-items:start}
+.book h2{grid-column:1/-1}
+.book fieldset,.book .who{margin-bottom:38px}
+.book legend,.book .lab{font:400 27px/1.2 "Tenor Sans",sans-serif;margin-bottom:16px;padding:0}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;cursor:pointer}
+.picks input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.picks span{display:grid;place-items:center;min-height:50px;padding:0 20px;border-radius:25px;background:#F1EAFA;transition:background .25s,border-radius .4s var(--ease),color .25s;text-align:center;line-height:1.25}
+.picks label:hover span{background:var(--lilac)}
+.picks input:checked+span{background:var(--plum);color:#fff;border-radius:2px 25px 2px 25px}
+.picks input:focus-visible+span{outline:3px solid #7B4FC9;outline-offset:2px}
+.days{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 12px;margin:-4px;scrollbar-width:thin;scrollbar-color:var(--lilac) transparent}
+.days label{flex:none}.days span{width:74px;height:84px;padding:0;border-radius:37px}.days small{display:block;font-size:14px}.days b{font-size:22px}
+.days input:checked+span{border-radius:37px 2px 37px 37px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.who .lab{grid-column:1/-1}
+.who label{display:block;font-weight:700;margin-bottom:6px}
+.who input{width:100%;min-height:58px;border:2px solid transparent;background:#F1EAFA;border-radius:29px;padding:0 24px;transition:border-color .2s}
+.who input:hover{border-color:var(--lilac)}
+.who [aria-invalid=true]{border-color:#B3274E}
+.err{color:#A3204A;min-height:1.6em}
+fieldset .err:empty{min-height:0}
+.ticket{position:sticky;top:104px;background:var(--lilac);border-radius:0 90px 0 90px;padding:44px 38px 48px;transition:background .6s}
+.ticket[data-k=nails]{background:var(--peach);border-radius:150px 150px 24px 24px;padding-top:100px}.ticket[data-k=cosmo]{background:var(--mint);border-radius:90px}.ticket[data-k=makeup]{background:#F3C6D6;border-radius:110px 0 110px 110px}
+.ticket{transition:background .6s,border-radius .8s var(--ease),padding .6s var(--ease)}
+.ticket h3{font-size:32px;margin-bottom:18px}
+.ticket dl{display:grid;gap:12px;margin-bottom:26px}
+.ticket dt{font-size:15px;color:#533F60}.ticket dd{font-weight:700;font-size:18px}
+.ticket .btn{width:100%;padding:0 16px}
+
+.find{background:var(--peach)}
+.find .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:34px 60px;align-items:end}
+.find dl{display:grid;grid-template-columns:auto 1fr;gap:10px 34px;font-size:19px}
+.find dt{font-weight:700}
+footer .wrap{padding-block:34px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{padding:10px 0;text-decoration:none}footer nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+#lb{margin:auto;background:none;width:min(1100px,94vw);color:#fff}
+#lb img{width:100%;max-height:78vh;object-fit:cover;border-radius:24px}
+.lb-bar{display:flex;align-items:center;gap:8px;margin-top:14px}
+.lb-bar p{margin-right:auto}
+.lb-bar .btn{min-height:48px;padding:0 22px}
+#lb :focus-visible{outline-color:#fff}
+#done{margin:auto;width:min(540px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--milk);border-radius:0 80px 0 80px}
+#done>div{padding:50px 44px}#done h2{font-size:42px}#done p{margin:16px 0}
+#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#F1EAFA;border-radius:18px;padding:18px 20px;margin:0 0 20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+
+@media(max-width:1000px){
+ .nav,.top .btn{display:none}.burger{display:grid}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:108px;gap:26px}.form{order:-1;width:min(78vw,440px,46svh)}
+ .about .wrap,.book .wrap,.find .wrap,.quote{grid-template-columns:minmax(0,1fr)}
+ .srv{grid-template-columns:54px minmax(0,1fr) auto;gap:4px 16px}.srv .sh{grid-row:1/3}.srv .time{grid-column:2}.srv b{grid-column:2}.srv .btn{grid-column:3;grid-row:1/4}
+ .look .grid{grid-template-columns:1fr 1fr;height:auto}.look .grid button{height:46vw}
+ .ticket{position:static}
+}
+@media(max-width:640px){
+ .team{grid-template-columns:minmax(0,1fr);gap:50px}.team li:nth-child(2){margin-top:0}.team .pic{max-width:330px}.team li:nth-child(2) .pic{margin-left:auto}.team li:nth-child(2){text-align:right}
+ .kinds{display:grid;grid-template-columns:1fr 1fr}.kinds button{padding-right:12px}
+ .srv{padding:16px 14px;border-radius:26px;grid-template-columns:44px minmax(0,1fr)}.srv .sh{width:40px;height:40px;align-self:start}.srv .sh.nails{width:32px}.srv .btn{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}
+ .who{grid-template-columns:minmax(0,1fr)}.find dl{grid-template-columns:minmax(0,1fr);gap:2px}.find dd{margin-bottom:12px}
+ #done>div{padding:38px 26px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js [data-in]{opacity:1!important;transform:none!important;clip-path:none!important}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="FORMA Studio — на главную">FORMA<span>BEAUTY STUDIO</span></a>
-      <nav class="nav" id="mainNav" aria-label="Основная навигация">
-        <a href="#about">О студии</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#gallery">Атмосфера</a><a href="#contacts">Контакты</a>
-      </nav>
-      <div class="header-right"><a class="header-book" href="#booking">Записаться <span class="arrow">↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button></div>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <a class="logo" href="#main" aria-label="FORMA, в начало страницы">Forma</a>
+  <nav class="nav" aria-label="Разделы"><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#gallery">Студия</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="#booking">Записаться</a>
+  <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<nav id="menu" aria-label="Мобильное меню"><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#gallery">Студия</a><a href="#contacts">Контакты</a><a href="#booking">Записаться</a></nav>
+
+<main id="main">
+  <section class="hero" id="hero" data-k="hair" aria-labelledby="h1"><div class="wrap">
+    <div><h1 id="h1">Красота в своей форме</h1><p id="heroText" aria-live="polite"></p><a class="btn" href="#booking" id="heroBook">Записаться</a>
+      <div class="kinds" role="group" aria-label="Что хочется сделать"><button type="button" data-kind="hair" aria-pressed="true"><i class="sh"></i>Волосы</button><button type="button" data-kind="nails" aria-pressed="false"><i class="sh nails"></i>Ногти</button><button type="button" data-kind="cosmo" aria-pressed="false"><i class="sh cosmo"></i>Лицо</button><button type="button" data-kind="makeup" aria-pressed="false"><i class="sh makeup"></i>Макияж</button></div></div>
+    <div class="form" id="form0"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72" srcset="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=350&amp;h=407&amp;q=72 350w, https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72 700w, https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=1120&amp;h=1302&amp;q=72 1120w" sizes="(max-width:700px) 94vw, 700px" width="700" height="814" alt="Девушка с длинными волнистыми волосами на розовом фоне" fetchpriority="high" class="on" data-k="hair"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72" srcset="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=350&amp;h=407&amp;q=72 350w, https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72 700w, https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=1120&amp;h=1302&amp;q=72 1120w" sizes="(max-width:700px) 94vw, 700px" width="700" height="814" alt="Ногти с тёмным и янтарным покрытием" loading="lazy" decoding="async" data-k="nails"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72" srcset="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=350&amp;h=407&amp;q=72 350w, https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72 700w, https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1120&amp;h=1302&amp;q=72 1120w" sizes="(max-width:700px) 94vw, 700px" width="700" height="814" alt="Нанесение маски на лицо кистью" loading="lazy" decoding="async" data-k="cosmo"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72" srcset="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=350&amp;h=407&amp;q=72 350w, https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=700&amp;h=814&amp;q=72 700w, https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=1120&amp;h=1302&amp;q=72 1120w" sizes="(max-width:700px) 94vw, 700px" width="700" height="814" alt="Макияж губ крупным планом" loading="lazy" decoding="async" data-k="makeup"></div>
+  </div></section>
+
+  <section class="sec about" id="about" aria-labelledby="h-a"><div class="wrap"><h2 id="h-a">Мы не переделываем. Мы находим то, что уже вам идёт</h2><p>В Forma сначала спрашивают, а потом берутся за ножницы и кисти. Мастер смотрит на ваши особенности и предлагает решение, с которым удобно жить каждый день.</p></div></section>
+
+  <section class="sec price" id="services" aria-labelledby="h-s"><div class="wrap">
+    <div class="price-head"><h2 id="h-s">Услуги и цены</h2><p class="soft">Цена зависит от длины волос и материалов. Точную мастер называет до начала.</p></div>
+    <div class="tabs" role="group" aria-label="Вид услуг"><button type="button" data-f="all" aria-pressed="true">Все</button><button type="button" data-f="hair" aria-pressed="false">Волосы</button><button type="button" data-f="nails" aria-pressed="false">Ногти</button><button type="button" data-f="cosmo" aria-pressed="false">Лицо</button><button type="button" data-f="makeup" aria-pressed="false">Макияж</button></div>
+    <div id="list"></div><p class="soft" style="margin-top:18px">Цены показаны для примера, это не прайс-лист действующей студии.</p>
+  </div></section>
+
+  <section class="sec" id="team" aria-labelledby="h-t"><div class="wrap"><h2 id="h-t">Мастера</h2>
+    <ul class="team"><li><div class="pic" data-in><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&amp;fit=crop&amp;w=560&amp;h=650&amp;q=72" srcset="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&amp;fit=crop&amp;w=280&amp;h=325&amp;q=72 280w, https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&amp;fit=crop&amp;w=560&amp;h=650&amp;q=72 560w, https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&amp;fit=crop&amp;w=896&amp;h=1040&amp;q=72 896w" sizes="(max-width:700px) 94vw, 560px" width="560" height="650" alt="Мастер моет клиенту волосы и улыбается" loading="lazy" decoding="async"></div><h3>Алина</h3><p class="soft">Стрижки, укладки, окрашивание</p><button type="button" data-master="Алина">Записаться к Алине</button></li><li><div class="pic" data-in><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=560&amp;h=650&amp;q=72" srcset="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=280&amp;h=325&amp;q=72 280w, https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=560&amp;h=650&amp;q=72 560w, https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=896&amp;h=1040&amp;q=72 896w" sizes="(max-width:700px) 94vw, 560px" width="560" height="650" alt="Портрет мастера с рыжими волосами" loading="lazy" decoding="async"></div><h3>Мадина</h3><p class="soft">Маникюр и педикюр</p><button type="button" data-master="Мадина">Записаться к Мадине</button></li><li><div class="pic" data-in><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=560&amp;h=650&amp;q=72" srcset="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=280&amp;h=325&amp;q=72 280w, https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=560&amp;h=650&amp;q=72 560w, https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=896&amp;h=1040&amp;q=72 896w" sizes="(max-width:700px) 94vw, 560px" width="560" height="650" alt="Портрет мастера в сиреневом свете" loading="lazy" decoding="async"></div><h3>София</h3><p class="soft">Дневной и вечерний макияж</p><button type="button" data-master="София">Записаться к Софии</button></li></ul>
+  </div></section>
+
+  <section class="sec look" id="gallery" aria-labelledby="h-g"><div class="wrap"><h2 id="h-g">В студии</h2>
+    <div class="grid" id="grid"><button type="button"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=620&amp;h=520&amp;q=72" srcset="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=310&amp;h=260&amp;q=72 310w, https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=620&amp;h=520&amp;q=72 620w, https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&amp;fit=crop&amp;w=992&amp;h=832&amp;q=72 992w" sizes="(max-width:700px) 94vw, 620px" width="620" height="520" alt="Зал с круглыми зеркалами и чёрными креслами" loading="lazy" decoding="async"></button><button type="button"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&amp;fit=crop&amp;w=420&amp;h=520&amp;q=72" srcset="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&amp;fit=crop&amp;w=210&amp;h=260&amp;q=72 210w, https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&amp;fit=crop&amp;w=420&amp;h=520&amp;q=72 420w, https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&amp;fit=crop&amp;w=672&amp;h=832&amp;q=72 672w" sizes="(max-width:700px) 94vw, 420px" width="420" height="520" alt="Кисти для макияжа в стакане" loading="lazy" decoding="async"></button><button type="button"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=520&amp;h=520&amp;q=72" srcset="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=260&amp;h=260&amp;q=72 260w, https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=520&amp;h=520&amp;q=72 520w, https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=832&amp;h=832&amp;q=72 832w" sizes="(max-width:700px) 94vw, 520px" width="520" height="520" alt="Мастер сушит клиенту волосы феном" loading="lazy" decoding="async"></button><button type="button"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&amp;fit=crop&amp;w=520&amp;h=520&amp;q=72" srcset="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&amp;fit=crop&amp;w=260&amp;h=260&amp;q=72 260w, https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&amp;fit=crop&amp;w=520&amp;h=520&amp;q=72 520w, https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&amp;fit=crop&amp;w=832&amp;h=832&amp;q=72 832w" sizes="(max-width:700px) 94vw, 520px" width="520" height="520" alt="Портрет девушки с пышными кудрями" loading="lazy" decoding="async"></button></div>
+    <div class="quote"><blockquote>Мне нравится, когда мастер помогает найти то, что действительно подходит.</blockquote><p>Этот отзыв придуман для макета и показывает, как будет выглядеть блок.</p></div>
+  </div></section>
+
+  <section class="sec book" id="booking" aria-labelledby="h-b"><form class="wrap" id="form" novalidate>
+    <h2 id="h-b">Запись</h2>
+    <div>
+      <fieldset><legend>Что делаем</legend><div class="picks" id="pService"></div><p class="err" id="service-e"></p></fieldset>
+      <fieldset><legend>У кого</legend><div class="picks" id="pMaster"></div></fieldset>
+      <fieldset><legend>В какой день</legend><div class="picks days" id="pDay"></div></fieldset>
+      <fieldset><legend>Во сколько</legend><div class="picks" id="pTime"></div><p class="err" id="time-e"></p></fieldset>
+      <div class="who"><p class="lab">Как с вами связаться</p><div><label for="n">Имя</label><input id="n" autocomplete="name" maxlength="60"><p class="err" id="n-e"></p></div><div><label for="t">Телефон</label><input id="t" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (700) 000-00-00" maxlength="18"><p class="err" id="t-e"></p></div></div>
     </div>
-  </header>
+    <aside class="ticket" id="ticket" data-k="hair"><h3>Ваш визит</h3><dl><div><dt>Услуга</dt><dd id="oS"></dd></div><div><dt>Мастер</dt><dd id="oM"></dd></div><div><dt>Когда</dt><dd id="oD"></dd></div><div><dt>Цена</dt><dd id="oP"></dd></div></dl><button class="btn" type="submit">Проверить запись</button><p style="margin-top:16px;font-size:15px">Это макет: расписание не подключено, данные никуда не отправляются.</p></aside>
+  </form></section>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="hero-kicker eyebrow">Beauty is a form of self-care</div>
-          <div>
-            <h1>Красота<br>в своей<br><em>форме.</em></h1>
-            <p class="hero-desc">Пространство, где забота о себе становится естественной частью жизни. Внимание к деталям, спокойная атмосфера и подход, который начинается с вас.</p>
-            <div class="hero-bottom"><a class="btn" href="#booking">Выбрать время <span class="arrow">↗</span></a><span class="hero-note">Культура бережного ухода</span></div>
-          </div>
-        </div>
-        <div class="hero-image">
-          <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1500&q=85" alt="Светлый интерьер современной студии красоты" fetchpriority="high">
-          <span class="hero-index">01 — 04 / FORMA STUDIO</span><span class="image-stamp">A place to feel like yourself</span>
-        </div>
-      </div>
-    </section>
+  <section class="sec find" id="contacts" aria-labelledby="h-c"><div class="wrap"><h2 id="h-c">Ждём вас в Кокшетау</h2><dl><dt>Адрес</dt><dd>условный, студия вымышлена</dd><dt>Часы</dt><dd>каждый день с 10:00 до 20:00</dd><dt>Телефон</dt><dd>+7 (000) 000-00-00</dd></dl></div></section>
+</main>
+<footer><div class="wrap"><p class="soft">Концепция студии красоты, 2026. Имена и контакты вымышлены. Фотографии Unsplash.</p><nav aria-label="Разделы в подвале"><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#gallery">Студия</a><a href="#booking">Запись</a></nav></div></footer>
 
-    <section class="section" id="about">
-      <div class="wrap intro reveal">
-        <aside class="intro-aside"><div><div class="eyebrow">01 / О студии</div><p>Место, где эстетика встречается с вниманием к человеку.</p></div><span class="eyebrow">EST. CONCEPT 2026</span></aside>
-        <div class="intro-main">
-          <h2>Мы верим, что настоящая красота — не про перемены. Она про <em>гармонию с собой.</em></h2>
-          <div class="intro-bottom"><p>FORMA Studio объединяет профессиональный уход, деликатный сервис и атмосферу, в которой можно замедлиться. Мы внимательно относимся к вашим пожеланиям и подбираем решения под индивидуальные особенности.</p><a class="btn light" href="#services">Открыть услуги <span class="arrow">↗</span></a></div>
-        </div>
-      </div>
-    </section>
+<dialog id="lb" aria-label="Просмотр фотографий"><img id="lbImg" alt="" width="1400" height="950"><div class="lb-bar"><p id="lbCap" aria-live="polite"></p><button class="btn" type="button" data-step="-1">Назад</button><button class="btn" type="button" data-step="1">Дальше</button><button class="btn peach" type="button" data-close>Закрыть</button></div></dialog>
+<dialog id="done" aria-labelledby="dT"><div><h2 id="dT">Всё заполнено</h2><p>Но вы ещё не записаны: это макет, данные не отправлены. Студия получила бы такой текст:</p><pre id="sum" tabindex="0"></pre><div class="acts"><button class="btn" type="button" id="copy">Скопировать текст</button><button class="btn peach" type="button" data-close>Закрыть</button></div></div></dialog>
 
-    <section class="section services" id="services">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">02 / Наш подход</div><h2>Услуги студии</h2></div><p>Продуманный уход от ежедневных ритуалов до особенных beauty-образов.</p></div>
-        <div class="service-layout">
-          <div class="service-aside reveal"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85" alt="Портрет модели с естественным макияжем" loading="lazy"><div class="service-aside-note">«В деталях рождается ощущение себя»</div></div>
-          <div>
-            <div class="service-filters reveal" role="group" aria-label="Фильтр услуг">
-              <button class="filter active" data-filter="all" aria-pressed="true">Все</button><button class="filter" data-filter="hair" aria-pressed="false">Волосы</button><button class="filter" data-filter="nails" aria-pressed="false">Ногти</button><button class="filter" data-filter="cosmo" aria-pressed="false">Косметология</button><button class="filter" data-filter="makeup" aria-pressed="false">Макияж</button>
-            </div>
-            <div class="service-list reveal" id="serviceList">
-              <article class="service-item" data-category="hair" data-service="Стрижка и укладка" data-price="от 8 000 ₸"><span class="service-num">01</span><div><div class="service-name">Стрижка и укладка</div><div class="service-meta">ВОЛОСЫ · 60–90 МИН</div></div><span class="service-price">от 8 000 ₸ <button class="service-book" aria-label="Записаться на стрижку и укладку">↗</button></span></article>
-              <article class="service-item" data-category="hair" data-service="Окрашивание" data-price="от 18 000 ₸"><span class="service-num">02</span><div><div class="service-name">Окрашивание</div><div class="service-meta">ВОЛОСЫ · ОТ 120 МИН</div></div><span class="service-price">от 18 000 ₸ <button class="service-book" aria-label="Записаться на окрашивание">↗</button></span></article>
-              <article class="service-item" data-category="nails" data-service="Маникюр" data-price="от 6 000 ₸"><span class="service-num">03</span><div><div class="service-name">Маникюр</div><div class="service-meta">НОГТИ · 60–90 МИН</div></div><span class="service-price">от 6 000 ₸ <button class="service-book" aria-label="Записаться на маникюр">↗</button></span></article>
-              <article class="service-item" data-category="nails" data-service="Педикюр" data-price="от 8 000 ₸"><span class="service-num">04</span><div><div class="service-name">Педикюр</div><div class="service-meta">НОГТИ · 90 МИН</div></div><span class="service-price">от 8 000 ₸ <button class="service-book" aria-label="Записаться на педикюр">↗</button></span></article>
-              <article class="service-item" data-category="cosmo" data-service="Уход за лицом" data-price="от 12 000 ₸"><span class="service-num">05</span><div><div class="service-name">Уход за лицом</div><div class="service-meta">КОСМЕТОЛОГИЯ · 60 МИН</div></div><span class="service-price">от 12 000 ₸ <button class="service-book" aria-label="Записаться на уход за лицом">↗</button></span></article>
-              <article class="service-item" data-category="makeup" data-service="Дневной / вечерний макияж" data-price="от 10 000 ₸"><span class="service-num">06</span><div><div class="service-name">Дневной / вечерний макияж</div><div class="service-meta">МАКИЯЖ · 60 МИН</div></div><span class="service-price">от 10 000 ₸ <button class="service-book" aria-label="Записаться на макияж">↗</button></span></article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<script>
+(() => {
+'use strict';
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <section class="section" id="prices">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">03 / Прозрачность</div><h2>Ориентир по ценам</h2></div><p>Стоимость зависит от длины волос, выбранных материалов и объёма работы. Точную цену специалист подтвердит до начала процедуры.</p></div>
-        <div class="price-grid reveal">
-          <div class="price-column"><h3>Уход и стиль</h3><div class="price-row"><span>Стрижка женская</span><span>от 8 000 ₸</span></div><div class="price-row"><span>Укладка</span><span>от 5 000 ₸</span></div><div class="price-row"><span>Окрашивание</span><span>от 18 000 ₸</span></div><div class="price-row"><span>Маникюр с покрытием</span><span>от 8 000 ₸</span></div></div>
-          <div class="price-column"><h3>Ритуалы красоты</h3><div class="price-row"><span>Педикюр</span><span>от 8 000 ₸</span></div><div class="price-row"><span>Уходовая процедура для лица</span><span>от 12 000 ₸</span></div><div class="price-row"><span>Дневной макияж</span><span>от 10 000 ₸</span></div><div class="price-row"><span>Вечерний макияж</span><span>от 14 000 ₸</span></div></div>
-        </div>
-        <p class="price-foot">Цены указаны как демонстрационный пример для концепции сайта и не являются действующим прайс-листом салона.</p>
-      </div>
-    </section>
+/* Reveal on scroll, once per element */
+const seen = new IntersectionObserver(list => list.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  entry.target.classList.add('in');
+  seen.unobserve(entry.target);
+}), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-in]').forEach(element => seen.observe(element));
 
-    <section class="section team" id="team">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">04 / Люди FORMA</div><h2>Ваши специалисты</h2></div><p>Профессионализм начинается с умения услышать. Познакомьтесь с командой концептуальной студии.</p></div>
-        <div class="team-grid">
-          <article class="team-card reveal"><div class="team-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=850&q=85" alt="Портрет специалиста по волосам" loading="lazy"></div><div class="team-info"><div><h3>Алина</h3><p>Hair stylist</p></div><span class="team-no">01 / HAIR</span></div></article>
-          <article class="team-card reveal"><div class="team-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=850&q=85" alt="Портрет специалиста студии" loading="lazy"></div><div class="team-info"><div><h3>Мадина</h3><p>Nail artist</p></div><span class="team-no">02 / NAILS</span></div></article>
-          <article class="team-card reveal"><div class="team-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=850&q=85" alt="Портрет beauty-специалиста" loading="lazy"></div><div class="team-info"><div><h3>София</h3><p>Makeup artist</p></div><span class="team-no">03 / MAKEUP</span></div></article>
-        </div>
-        <p class="price-foot">Имена и образы специалистов представлены как концептуальные демонстрационные материалы.</p>
-      </div>
-    </section>
+/* Photos under a closed curtain are clipped, so lazy loading misses them: start them early */
+const near = new IntersectionObserver(list => list.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  $$('img', entry.target).forEach(img => { img.loading = 'eager'; });
+  near.unobserve(entry.target);
+}), { rootMargin: '900px 0px' });
+$$('[data-in]').forEach(element => near.observe(element));
 
-    <section class="section" id="gallery">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">05 / Визуальный дневник</div><h2>Атмосфера FORMA</h2></div><p>Небольшие детали, фактуры и настроение пространства. Нажмите на фотографию, чтобы рассмотреть её.</p></div>
-        <div class="gallery-grid reveal">
-          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть фотографию интерьера"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=80" alt="Интерьер салона красоты" loading="lazy"><span class="gallery-label">The space</span></button>
-          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть фотографию ухода"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Процесс создания beauty-образа" loading="lazy"><span class="gallery-label">The ritual</span></button>
-          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть портрет"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80" alt="Естественный beauty-образ" loading="lazy"><span class="gallery-label">The beauty</span></button>
-          <button class="gallery-item" data-full="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1800&q=90" aria-label="Открыть фотографию косметики"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Детали косметических средств" loading="lazy"><span class="gallery-label">The details</span></button>
-        </div>
-      </div>
-    </section>
+/* Mobile menu */
+const burger = $('.burger'), menu = $('#menu');
+function setMenu(open) {
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  menu.classList.toggle('open', open);
+  document.documentElement.classList.toggle('locked', open);
+  $$('main, body > footer').forEach(element => { element.inert = open; });
+}
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', event => { if (event.target.closest('a, button')) setMenu(false); });
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); }
+});
+matchMedia('(min-width: 1001px)').addEventListener('change', () => setMenu(false));
 
-    <section class="section reviews" id="reviews">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">06 / Впечатления</div><h2>Тёплые слова</h2></div><p>Доверие складывается из маленьких моментов — от первого приветствия до результата.</p></div>
-        <div class="review-grid reveal"><div class="review-main"><div class="quote-mark">“</div><blockquote>Мне нравится, когда мастер не просто слышит пожелание, а помогает найти то, что действительно подходит.</blockquote><div class="review-author"><span>Концептуальный отзыв</span><span>01 / 01</span></div></div><aside class="review-side"><p>«Спокойная атмосфера, внимание к деталям и ощущение, что время наконец принадлежит тебе».</p><div class="review-disclaimer">Отзывы представлены как демонстрационный текст, не являются реальными отзывами клиентов.</div></aside></div>
-      </div>
-    </section>
+/* Dialogs: close button or a click outside */
+$$('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+  if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
+}));
 
-    <section class="section booking" id="booking">
-      <div class="wrap booking-layout">
-        <div class="booking-copy reveal"><div class="eyebrow">07 / Время для себя</div><h2>Начнём<br>с заботы.</h2><p>Оставьте заявку — администратор свяжется с вами, чтобы подтвердить удобное время и детали процедуры.</p><div class="booking-details">Заявка демонстрационная. Форма не отправляет персональные данные на сервер.</div></div>
-        <form class="booking-form reveal" id="bookingForm" novalidate>
-          <div class="field"><label for="clientName">Ваше имя *</label><input id="clientName" name="name" autocomplete="name" placeholder="Как к вам обращаться?" required minlength="2"></div>
-          <div class="field"><label for="clientPhone">Номер телефона *</label><input id="clientPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
-          <div class="field"><label for="serviceSelect">Услуга *</label><select id="serviceSelect" name="service" required><option value="">Выберите услугу</option><option>Стрижка и укладка</option><option>Окрашивание</option><option>Маникюр</option><option>Педикюр</option><option>Уход за лицом</option><option>Дневной / вечерний макияж</option></select></div>
-          <div class="field"><label for="specialistSelect">Специалист</label><select id="specialistSelect" name="specialist"><option value="Любой специалист">Любой специалист</option><option>Алина — Hair stylist</option><option>Мадина — Nail artist</option><option>София — Makeup artist</option></select></div>
-          <div class="field"><label for="bookingDate">Дата *</label><input id="bookingDate" name="date" type="date" required></div>
-          <div class="field"><label for="bookingTime">Время *</label><select id="bookingTime" name="time" required><option value="">Выберите время</option><option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option><option>19:00</option></select></div>
-          <p class="form-note">* Обязательные поля. Выбор времени не означает подтверждённую запись.</p>
-          <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
-          <button class="btn" type="submit">Отправить заявку <span class="arrow">↗</span></button>
-        </form>
-      </div>
-    </section>
+/* Field errors live next to the field */
+function setError(field, text) {
+  const note = document.getElementById(field.id + '-e');
+  field.setAttribute('aria-invalid', String(Boolean(text)));
+  field.setAttribute('aria-describedby', note.id);
+  note.textContent = text;
+  return !text;
+}
+function bindRules(form, rules) {
+  const check = id => setError(document.getElementById(id), rules[id](document.getElementById(id).value.trim()));
+  Object.keys(rules).forEach(id => {
+    const field = document.getElementById(id);
+    const recheck = () => { if (field.getAttribute('aria-invalid') === 'true') check(id); };
+    field.addEventListener('input', recheck);
+    field.addEventListener('change', recheck);
+  });
+  return () => {
+    const bad = Object.keys(rules).filter(id => !check(id));
+    if (bad.length) document.getElementById(bad[0]).focus();
+    return !bad.length;
+  };
+}
+const ruleName = value => value.length < 2 ? 'Укажите имя, хотя бы две буквы.' : '';
+const rulePhone = value => {
+  const digits = value.replace(/\D/g, '').length;
+  return /^[+\d\s()-]+$/.test(value) && digits >= 10 && digits <= 15 ? '' : 'Нужен номер из 10 цифр или больше.';
+};
+const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 
-    <section class="section" id="contacts">
-      <div class="wrap contact-grid">
-        <div class="contact-copy reveal"><div class="eyebrow">08 / Будем на связи</div><h2>До встречи<br>в FORMA.</h2><div class="contact-line"><span>Локация</span><span>Кокшетау · условный адрес</span></div><div class="contact-line"><span>График</span><span>Ежедневно · 10:00–20:00</span></div><div class="contact-line"><span>Телефон</span><span>+7 (000) 000-00-00</span></div><p class="price-foot">Контактные данные и расположение указаны условно для демонстрации макета.</p></div>
-        <div class="map-panel reveal" role="img" aria-label="Стилизованная схема условного расположения FORMA Studio в Кокшетау"><div class="map-lines"></div><div class="map-pin"><div class="pin-dot"></div><strong>FORMA Studio</strong><small>Кокшетау · условная локация</small></div></div>
-      </div>
-    </section>
-  </main>
+async function copyText(source, button) {
+  const label = button.textContent;
+  try { await navigator.clipboard.writeText(source.textContent); button.textContent = 'Скопировано'; }
+  catch { getSelection().selectAllChildren(source); button.textContent = 'Текст выделен'; }
+  setTimeout(() => { button.textContent = label; }, 2200);
+}
 
-  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top">FORMA</a><span class="footer-copy">© 2026 FORMA Studio · Концепция сайта</span><div class="footer-links"><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></div></div></footer>
+const services = [
+  ['Стрижка и укладка', 'hair', '60–90 минут', '8 000'], ['Укладка', 'hair', '45 минут', '5 000'], ['Окрашивание', 'hair', 'от 2 часов', '18 000'],
+  ['Маникюр', 'nails', '60 минут', '6 000'], ['Маникюр с покрытием', 'nails', '90 минут', '8 000'], ['Педикюр', 'nails', '90 минут', '8 000'],
+  ['Уход за лицом', 'cosmo', '60 минут', '12 000'],
+  ['Дневной макияж', 'makeup', '60 минут', '10 000'], ['Вечерний макияж', 'makeup', '75 минут', '14 000']
+].map(([name, kind, time, price]) => ({ name, kind, time, price: `от ${price} ₸` }));
+const masters = { hair: 'Алина', nails: 'Мадина', makeup: 'София' };
+const kindText = {
+  hair: 'Стрижка, которую легко уложить дома, и цвет, который красиво отрастает.',
+  nails: 'Аккуратная форма и стойкое покрытие. Скажите, чем заняты руки, и мы подберём длину.',
+  cosmo: 'Уход за час: очищение, маска и увлажнение под состояние кожи сегодня.',
+  makeup: 'Лёгкий на день или выразительный на вечер, но в любом случае ваш.'
+};
 
-  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card"><button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button><div class="eyebrow">FORMA STUDIO / ЗАЯВКА</div><h2 id="modalTitle">Спасибо за выбор.</h2><p id="modalMessage">Ваша заявка подготовлена.</p><button class="btn" id="modalOk">Понятно</button></div>
-  </div>
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии"><button class="lightbox-close" id="lightboxClose" aria-label="Закрыть фотографию">×</button><img id="lightboxImage" src="" alt="Увеличенная фотография галереи"></div>
+/* Hero shapes */
+const hero = $('#hero');
+let chosenKind = 'hair';
+function setKind(kind) {
+  chosenKind = kind;
+  hero.dataset.k = kind;
+  $('#heroText').textContent = kindText[kind];
+  $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+  $$('#form0 img').forEach(img => img.classList.toggle('on', img.dataset.k === kind));
+}
+$$('[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
+setKind('hair');
 
-  <script>
-    (() => {
-      const nav = document.getElementById('mainNav');
-      const menuToggle = document.getElementById('menuToggle');
-      menuToggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Открыть меню');
-      }));
+/* Price list */
+function drawList(filter) {
+  $$('[data-f]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
+  $('#list').innerHTML = services.filter(s => filter === 'all' || s.kind === filter).map((s, i) => `<article class="srv" style="--i:${i}"><i class="sh ${s.kind}"></i><h3>${s.name}</h3><span class="time soft">${s.time}</span><b>${s.price}</b><button class="btn" type="button" data-service="${s.name}" aria-label="Выбрать: ${s.name}">Выбрать</button></article>`).join('');
+}
+$$('[data-f]').forEach(b => b.addEventListener('click', () => drawList(b.dataset.f)));
+drawList('all');
 
-      const filterButtons = document.querySelectorAll('.filter');
-      const serviceItems = document.querySelectorAll('.service-item');
-      filterButtons.forEach(button => button.addEventListener('click', () => {
-        filterButtons.forEach(item => {
-          const active = item === button;
-          item.classList.toggle('active', active);
-          item.setAttribute('aria-pressed', String(active));
-        });
-        serviceItems.forEach(item => {
-          item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
-        });
-      }));
+/* Booking */
+const form = $('#form'), pick = (name, value, label, on) => `<label><input type="radio" name="${name}" value="${value}"${on ? ' checked' : ''}><span>${label}</span></label>`;
+const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const now = new Date(), first = now.getHours() >= 19 ? 1 : 0;
+const days = Array.from({ length: 14 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + first + i, 12));
+const visit = { service: null, master: 'Любой мастер', day: iso(days[0]), time: '' };
+$('#pService').innerHTML = services.map(s => pick('service', s.name, s.name)).join('');
+$('#pDay').innerHTML = days.map((d, i) => pick('day', iso(d), `<small>${d.toLocaleDateString('ru-RU', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('ru-RU', { month: 'short' }).replace('.', '')}</small>`, !i)).join('');
+function drawMasters() {
+  const own = visit.service && masters[visit.service.kind];
+  const names = visit.service ? ['Любой мастер', own].filter(Boolean) : ['Любой мастер', ...Object.values(masters)];
+  if (!names.includes(visit.master)) visit.master = names[0];
+  $('#pMaster').innerHTML = names.map(n => pick('master', n, n, n === visit.master)).join('');
+}
+function drawTimes() {
+  const slots = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00'].filter(t => visit.day !== iso(new Date()) || Number(t.slice(0, 2)) > new Date().getHours());
+  if (!slots.includes(visit.time)) visit.time = '';
+  $('#pTime').innerHTML = slots.map(t => pick('time', t, t, t === visit.time)).join('');
+}
+const dayText = () => new Date(visit.day + 'T12:00').toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+function drawTicket() {
+  $('#oS').textContent = visit.service ? visit.service.name : 'Пока не выбрана';
+  $('#oM').textContent = visit.master;
+  $('#oD').textContent = dayText() + (visit.time ? `, ${visit.time}` : '');
+  $('#oP').textContent = visit.service ? `${visit.service.price}, ${visit.service.time}` : 'Зависит от услуги';
+  if (visit.service) $('#ticket').dataset.k = visit.service.kind;
+}
+function setService(name) {
+  visit.service = services.find(s => s.name === name);
+  $$('[name=service]').forEach(x => { x.checked = x.value === name; });
+  $('#service-e').textContent = '';
+  drawMasters();
+  drawTicket();
+}
+form.addEventListener('change', event => {
+  const { name, value } = event.target;
+  if (name === 'service') setService(value);
+  if (name === 'master') visit.master = value;
+  if (name === 'day') { visit.day = value; drawTimes(); }
+  if (name === 'time') { visit.time = value; $('#time-e').textContent = ''; }
+  drawTicket();
+});
+drawMasters(); drawTimes(); drawTicket();
+const toForm = () => $('#booking').scrollIntoView();
+document.addEventListener('click', event => {
+  const s = event.target.closest('[data-service]'), m = event.target.closest('[data-master]');
+  if (s) { setService(s.dataset.service); toForm(); $('[name=service]:checked').focus({ preventScroll: true }); }
+  if (m) {
+    const kind = Object.keys(masters).find(k => masters[k] === m.dataset.master);
+    visit.master = m.dataset.master;
+    if (visit.service?.kind !== kind) setService(services.find(x => x.kind === kind).name); else { drawMasters(); drawTicket(); }
+    toForm();
+    $('[name=service]:checked').focus({ preventScroll: true });
+  }
+});
+$('#heroBook').addEventListener('click', () => { if (visit.service?.kind !== chosenKind) setService(services.find(s => s.kind === chosenKind).name); });
 
-      const serviceSelect = document.getElementById('serviceSelect');
-      document.querySelectorAll('.service-book').forEach(button => {
-        button.addEventListener('click', () => {
-          const item = button.closest('.service-item');
-          serviceSelect.value = item.dataset.service;
-          document.getElementById('booking').scrollIntoView({behavior:'smooth'});
-          setTimeout(() => serviceSelect.focus({preventScroll:true}), 450);
-        });
-      });
+const phone = $('#t');
+/* Kazakhstan operator codes also start with 7 (700, 777), so a leading 7 without a plus is
+   ambiguous while typing. Such a number is formatted after leaving the field. */
+function formatPhone(final) {
+  let d = phone.value.replace(/\D/g, '');
+  if (/^\s*(\+7|8)/.test(phone.value) || (final && d.length === 11 && d[0] === '7')) d = d.slice(1);
+  else if (!final || d.length !== 10) return;
+  d = d.slice(0, 10);
+  if (d) phone.value = '+7 (' + d.slice(0, 3) + (d.length > 3 ? ') ' + d.slice(3, 6) : '') + (d.length > 6 ? '-' + d.slice(6, 8) : '') + (d.length > 8 ? '-' + d.slice(8) : '');
+}
+phone.addEventListener('input', event => {
+  if (!event.inputType?.startsWith('delete') && phone.selectionStart === phone.value.length) formatPhone(false);
+});
+phone.addEventListener('change', () => formatPhone(true));
+const ok = bindRules(form, { n: ruleName, t: v => /^[78]\d{10}$/.test(v.replace(/\D/g, '')) ? '' : 'Нужен номер в формате +7 и ещё 10 цифр.' });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  formatPhone(true);
+  const fine = ok();
+  if (!visit.time) { $('#time-e').textContent = 'Выберите время.'; $('#pTime input')?.focus(); }
+  if (!visit.service) { $('#service-e').textContent = 'Выберите услугу.'; $('#pService input').focus(); }
+  if (!fine || !visit.time || !visit.service) return;
+  $('#sum').textContent = [`${visit.service.name}, ${visit.service.price}`, `Мастер: ${visit.master}`, `${dayText()}, ${visit.time}`, `${$('#n').value.trim()}, ${phone.value}`].join('\n');
+  $('#done').showModal();
+});
+$('#copy').addEventListener('click', event => copyText($('#sum'), event.currentTarget));
 
-      const dateInput = document.getElementById('bookingDate');
-      const today = new Date();
-      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
-      dateInput.min = localToday;
-
-      const phoneInput = document.getElementById('clientPhone');
-      phoneInput.addEventListener('input', () => {
-        let digits = phoneInput.value.replace(/\D/g, '');
-        if (digits.startsWith('8')) digits = '7' + digits.slice(1);
-        if (digits.startsWith('7')) digits = digits.slice(1);
-        digits = digits.slice(0,10);
-        let formatted = '+7';
-        if (digits.length) formatted += ' (' + digits.slice(0,3);
-        if (digits.length >= 3) formatted += ')';
-        if (digits.length > 3) formatted += ' ' + digits.slice(3,6);
-        if (digits.length > 6) formatted += '-' + digits.slice(6,8);
-        if (digits.length > 8) formatted += '-' + digits.slice(8,10);
-        phoneInput.value = formatted;
-      });
-
-      const modal = document.getElementById('confirmModal');
-      const modalMessage = document.getElementById('modalMessage');
-      const closeModal = () => { modal.classList.remove('open'); document.body.classList.remove('locked'); };
-      document.getElementById('modalClose').addEventListener('click', closeModal);
-      document.getElementById('modalOk').addEventListener('click', closeModal);
-      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
-
-      document.getElementById('bookingForm').addEventListener('submit', event => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const name = document.getElementById('clientName').value.trim();
-        const phone = phoneInput.value.replace(/\D/g, '');
-        const service = serviceSelect.value;
-        const specialist = document.getElementById('specialistSelect').value;
-        const date = dateInput.value;
-        const time = document.getElementById('bookingTime').value;
-        const error = document.getElementById('formError');
-        error.textContent = '';
-        if (name.length < 2) { error.textContent = 'Укажите имя (не менее двух символов).'; document.getElementById('clientName').focus(); return; }
-        if (phone.length !== 11 || !phone.startsWith('7')) { error.textContent = 'Проверьте номер телефона: нужен номер Казахстана в формате +7.'; phoneInput.focus(); return; }
-        if (!service || !date || !time) { error.textContent = 'Выберите услугу, дату и время.'; return; }
-        if (date < localToday) { error.textContent = 'Выберите сегодняшнюю или будущую дату.'; dateInput.focus(); return; }
-        const readableDate = new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
-        modalMessage.textContent = `${name}, ваша демонстрационная заявка: ${service}, ${readableDate} в ${time}. Специалист: ${specialist}. Данные не отправлены — это макет формы.`;
-        modal.classList.add('open');
-        document.body.classList.add('locked');
-        form.reset();
-      });
-
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImage = document.getElementById('lightboxImage');
-      const closeLightbox = () => { lightbox.classList.remove('open'); document.body.classList.remove('locked'); lightboxImage.src = ''; };
-      document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', () => {
-        lightboxImage.src = item.dataset.full;
-        lightboxImage.alt = item.querySelector('img').alt;
-        lightbox.classList.add('open');
-        document.body.classList.add('locked');
-      }));
-      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { closeModal(); closeLightbox(); }
-      });
-
-      const revealItems = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, {threshold:0.12});
-        revealItems.forEach(item => observer.observe(item));
-      } else {
-        revealItems.forEach(item => item.classList.add('visible'));
-      }
-
-      // Fallback: если внешнее изображение недоступно, показываем нейтральный фон без битой иконки.
-      document.querySelectorAll('img').forEach(img => {
-        img.addEventListener('error', () => {
-          img.style.display = 'none';
-          img.parentElement.style.background = 'linear-gradient(135deg,#d8cdbd,#b8a994)';
-        }, {once:true});
-      });
-    })();
-  </script>
+/* Gallery */
+const shots = $$('#grid img');
+let shot = 0;
+function show(i) {
+  shot = (i + shots.length) % shots.length;
+  $('#lbImg').src = shots[shot].src.replace(/w=\d+&h=\d+/, 'w=1400&h=950');
+  $('#lbImg').alt = $('#lbCap').textContent = shots[shot].alt;
+}
+shots.forEach((img, i) => img.parentElement.addEventListener('click', () => { show(i); $('#lb').showModal(); }));
+$$('[data-step]').forEach(b => b.addEventListener('click', () => show(shot + Number(b.dataset.step))));
+$('#lb').addEventListener('keydown', event => { if (event.key === 'ArrowLeft') show(shot - 1); if (event.key === 'ArrowRight') show(shot + 1); });
+})();
+</script>
 </body>
 </html>
